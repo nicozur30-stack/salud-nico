@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Salud — Nicolás Zurschmitten (2018–2026)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b0f0c;
+      --content: #101612;
+      --card: #141c16;
+      --sidebar: #111813;
+      --border: #263529;
+      --card-border: #223025;
+      --foreground: #e7ede5;
+      --muted-foreground: #93a594;
+      --placeholder: #627364;
+      --primary: #7be06c;
+      --primary-foreground: #0b0f0c;
+      --success: #5fd36a;
+      --warning: #e5a93c;
+      --error: #e56b55;
+      --chart-1: #7be06c;
+      --chart-2: #5ea3e8;
+      --chart-3: #e5a93c;
+      --chart-4: #e56b55;
+      --chart-5: #b287f0;
+      --chart-6: #4ecdc4;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+    .tab-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .gauge-track {
+      position: relative;
+      height: 8px;
+      border-radius: 9999px;
+      background: color-mix(in srgb, var(--border) 65%, transparent);
+    }
+    .gauge-opt {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 9999px;
+      background: color-mix(in srgb, var(--success) 35%, transparent);
+    }
+    .gauge-pin {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%);
+      border: 2px solid var(--card);
+    }
+    .pill-ok {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+    }
+    .pill-warn {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .pill-err {
+      background: color-mix(in srgb, var(--error) 16%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+    .pill-info {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+    }
+    .svg-tooltip {
+      pointer-events: none;
+      transition: opacity 0.12s ease;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-lg sm:text-xl font-semibold tracking-tight">Panel de Salud — Nicolás Zurschmitten</h1>
+          <span class="text-xs font-medium px-2.5 py-0.5 rounded-full pill-info">39 años · Masculino</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Historial consolidado 2018–2026 (8 laboratorios · 4 ecografías tiroideas) · Foco: <strong>T3 en límite inferior</strong> y <strong>Testosterona subóptima</strong>
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="index.html" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--primary)] font-medium no-underline hover:opacity-80">← Hub Salud</a>
+        <span class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">
+          Último lab: <strong class="text-[var(--foreground)]">Oct 2026</strong>
+        </span>
+        <span class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">
+          Última eco: <strong class="text-[var(--foreground)]">Sep 2026</strong>
+        </span>
+      </div>
+    </header>
+
+    <!-- Disclaimer -->
+    <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] px-3.5 py-2.5 text-xs text-[var(--muted-foreground)] flex items-start gap-2.5">
+      <span class="font-semibold text-[var(--primary)] shrink-0">Nota clínica:</span>
+      <span>Este panel organiza tus estudios reales y formula hipótesis fisiológicas basadas en la evidencia de tus propios biomarcadores para facilitar la consulta con tu endocrinólogo/médico clínico. No constituye diagnóstico ni prescripción médica.</span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+      <button class="tab-btn px-3.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors" data-tab="resumen" data-active="true">
+        1. Estado Actual (2026)
+      </button>
+      <button class="tab-btn px-3.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors" data-tab="hipotesis" data-active="false">
+        2. Causas: Testosterona y T3
+      </button>
+      <button class="tab-btn px-3.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors" data-tab="evolucion" data-active="false">
+        3. Evolución (2018–2026)
+      </button>
+      <button class="tab-btn px-3.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors" data-tab="eco" data-active="false">
+        4. Ecografías Tiroides
+      </button>
+      <button class="tab-btn px-3.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors" data-tab="tabla" data-active="false">
+        5. Tabla Completa
+      </button>
+    </nav>
+
+    <!-- TAB 1: ESTADO ACTUAL -->
+    <section id="tab-resumen" class="tab-panel space-y-5">
+      <!-- Top Alert KPIs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">T3 Total (Sep 2026)</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full pill-err">Baja</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="text-2xl font-bold tabular-nums">73.4</span>
+            <span class="text-xs text-[var(--muted-foreground)]">ng/dL (ref 80–200)</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Bajó desde 86.5 (Abr 26) aun tras corregir Selenio a 12.7.</p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">Testosterona Total / Libre</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full pill-warn">Subóptima</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="text-2xl font-bold tabular-nums">3.57</span>
+            <span class="text-xs text-[var(--muted-foreground)]">ng/mL · Libre <strong>68.2</strong> pg/mL</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Tercil inferior (Libre al borde de 62.0). LH 5.0, E2 23, PRL 7.9.</p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">TSH y Eco Tiroides</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full pill-warn">Vigilar</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="text-2xl font-bold tabular-nums">3.06</span>
+            <span class="text-xs text-[var(--muted-foreground)]">uU/mL · T4L 1.31</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Eco Sep 26: parénquima heterogéneo + adenopatías (Hashimoto?).</p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">Metabolismo y Lípidos</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full pill-ok">Mixto / Sólido</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="text-2xl font-bold tabular-nums">5.3%</span>
+            <span class="text-xs text-[var(--muted-foreground)]">HbA1c · TG/HDL <strong>1.21</strong></span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Post-desayuno 0.82 excelente. LDL subió a 146 y ayunas a 1.12.</p>
+        </div>
+      </div>
+
+      <!-- System Cards with Range Gauges -->
+      <div id="system-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: HIPOTESIS TESTOSTERONA Y T3 -->
+    <section id="tab-hipotesis" class="tab-panel hidden space-y-5">
+      <!-- Core Insight Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wide px-2 py-0.5 rounded pill-info">Síntesis Integrada</span>
+          <h2 class="text-base font-semibold">¿Por qué bajan juntas la T3 y la Testosterona?</h2>
+        </div>
+        <p class="text-sm text-[var(--foreground)] leading-relaxed">
+          Tus estudios de 2026 muestran un patrón muy específico: <strong>no tenés un problema hipofisario clásico</strong> (LH 5.0, FSH 3.8 y Prolactina 7.9 son normales), <strong>no estás aromatizando en exceso</strong> (Estradiol 23 pg/mL), y <strong>ya corregiste el Selenio</strong> (7.6 → 12.7 ug/dL). Sin embargo, la <strong>T3 cayó a 73.4 ng/dL</strong> y la <strong>Testosterona Libre está en el piso (68.2 pg/mL)</strong>. Esto apunta a <strong>dos grandes ejes interconectados</strong>: (1) una <strong>tiroiditis autoinmune incipiente (Hashimoto)</strong> con menor reserva/conversión tiroidea, y (2) un posible <strong>freno funcional por estrés/cortisol matutino, sueño o déficit energético/carbohidratos</strong> (sugerido por glucemia ayunas 1.12 con HbA1c 5.3% y postprandial 0.82).
+        </p>
+      </div>
+
+      <!-- Two Columns: T3 causes & Testosterone causes -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- T3 Column -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2.5">
+            <div>
+              <h3 class="text-sm font-semibold">Posibles causas de T3 baja (73.4 ng/dL)</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">T3 Total: 79.8 (2022) → 90.8 (2024) → 86.5 (Abr 26) → 73.4 (Sep 26)</p>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded-full pill-err shrink-0">Prioridad Alta</span>
+          </div>
+
+          <div class="space-y-3 text-xs leading-relaxed">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-[var(--foreground)]">1. Tiroiditis de Hashimoto / Hipotiroidismo subclínico fluctuante</strong>
+                <span class="px-2 py-0.5 rounded-full pill-err shrink-0">Muy probable</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">
+                Historial de TSH elevada (<strong>6.07</strong> en 2018 y <strong>4.77</strong> en 2022) + cambio ecográfico nuevo en Sep 2026 (parénquima heterogéneo, perfusión disminuida y adenopatías sugestivas de Hashimoto). Además, el <strong>LDL subió de 126 → 146 mg/dL</strong> justo cuando cayó la T3 (la T3 regula los receptores hepáticos de LDL).
+              </p>
+              <p class="text-[var(--foreground)]"><strong>Falta confirmar:</strong> Anticuerpos Anti-TPO (ATPO) y Anti-Tiroglobulina (ATG), nunca medidos.</p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-[var(--foreground)]">2. Baja conversión T4 → T3 por dieta low-carb / déficit calórico / estrés</strong>
+                <span class="px-2 py-0.5 rounded-full pill-warn shrink-0">Probable</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">
+                Pese a que tu Selenio subió de <strong>7.6 → 12.7</strong>, la T3 siguió cayendo (y T4L pasó de 1.63 → 1.31). Tus triglicéridos cayeron a 65–74, insulina baja (6.8) y glucemia ayunas alta (1.12) con post-desayuno baja (0.82): patrón clásico de <strong>estrés energético, restricción de carbohidratos, ayuno prolongado o cortisol elevado</strong>, que frena la desyodasa D1 y desvía T4 a T3 reversa (rT3).
+              </p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-[var(--foreground)]">3. Cofactores de conversión no evaluados (Hierro/Ferritina y Zinc)</strong>
+                <span class="px-2 py-0.5 rounded-full pill-warn shrink-0">A descartar</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">
+                Nunca se midió <strong>ferritina</strong> ni <strong>zinc</strong> en 8 años. Aunque tu hemoglobina es excelente (15.6), una ferritina subóptima o déficit de zinc limitan la síntesis tiroidea y la conversión T4→T3.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-[var(--foreground)]">4. Factor metodológico: se midió T3 Total y no T3 Libre</strong>
+                <span class="px-2 py-0.5 rounded-full pill-info shrink-0">A confirmar</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">
+                La T3 Total depende de proteínas transportadoras (TBG). Pedir <strong>T3 Libre (FT3)</strong> junto con <strong>T3 Reversa (rT3)</strong> confirma si la hormona biológicamente activa en tejidos está realmente baja.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testosterone Column -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2.5">
+            <div>
+              <h3 class="text-sm font-semibold">Posibles causas de Testosterona subóptima</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Total: 4.19 (2024) → 3.33 (Abr 26, 10:52hs) → 3.57 (Sep 26) · Libre: 68.2</p>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded-full pill-warn shrink-0">Eje HPG Conservado</span>
+          </div>
+
+          <div class="space-y-3 text-xs leading-relaxed">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-[var(--foreground)]">1. Impacto directo de T3 baja sobre células de Leydig</strong>
+                <span class="px-2 py-0.5 rounded-full pill-err shrink-0">Muy probable</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">
+                La T3 estimula directamente la esteroidogénesis testicular (expresión de proteína StAR y sensibilidad a LH). Con <strong>LH en 5.0</strong> (estímulo hipofisario normal-medio) y <strong>T3 en 73.4</strong>, las células de Leydig pueden responder por debajo de su potencial.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-[var(--foreground)]">2. Eje Cortisol / Sueño / Estrés o Déficit Energético (HPA vs HPG)</strong>
+                <span class="px-2 py-0.5 rounded-full pill-warn shrink-0">Probable</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">
+                Tu <strong>glucemia en ayunas alta (1.12) con HbA1c normal (5.3%) y postprandial excelente (0.82)</strong> es una pista fuerte de <strong>cortisol matutino elevado</strong> (efecto alba), sueño fragmentado o sobreentrenamiento/estrés crónico. El cortisol inhibe simultáneamente a la testosterona testicular y a la conversión T4→T3.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-[var(--foreground)]">3. Componente testicular leve (ej. varicocele) o SHBG</strong>
+                <span class="px-2 py-0.5 rounded-full pill-warn shrink-0">A descartar</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">
+                LH en 5.0 con Testo Total 3.57 y Libre 68.2 (1.91%, lo que implica una SHBG estimada normal ~30–35 nmol/L) justifica dosar <strong>SHBG directo</strong> y, si el médico lo considera, una <strong>ecografía Doppler testicular</strong> para descartar varicocele subclínico (causa frecuente y reversible).
+              </p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-[var(--foreground)]">4. Cofactores y sesgo de horario</strong>
+                <span class="px-2 py-0.5 rounded-full pill-ok shrink-0">Parcial / Corregible</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">
+                <strong>Vitamina D</strong> está en 34.9 ng/mL (suficiente, pero lejos del rango óptimo 45–60); <strong>Zinc y Magnesio</strong> (1.98) conviene optimizarlos. <em>Nota:</em> el 3.33 de Abr 26 fue a las <strong>10:52 hs</strong> (tarde); siempre extraer entre 07:00 y 08:30 hs tras buena noche de sueño.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What is already ruled out -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-sm font-semibold">Causas ya DESCARTADAS o poco probables según tus estudios</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold text-[var(--success)] mb-1">✓ Hiperprolactinemia</div>
+            <div class="text-[var(--muted-foreground)]">Prolactina <strong>7.9 ng/mL</strong> (ref 4.0–15.2). Descarta supresión por prolactina.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold text-[var(--success)] mb-1">✓ Exceso de Aromatización</div>
+            <div class="text-[var(--muted-foreground)]">Estradiol <strong>23 pg/mL</strong> (ref 5–66). No estás convirtiendo testosterona en exceso a estrógeno.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold text-[var(--success)] mb-1">✓ Resistencia Insulínica</div>
+            <div class="text-[var(--muted-foreground)]">HOMA-IR <strong>1.88</strong>, HbA1c <strong>5.3%</strong>, TG/HDL <strong>1.21</strong>, post-desayuno <strong>0.82</strong>. Muy buena sensibilidad insulínica.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold text-[var(--success)] mb-1">✓ Déficit actual de Selenio</div>
+            <div class="text-[var(--muted-foreground)]">Subió de 7.6 → <strong>12.7 ug/dL</strong> (ref 7–15). Ya está en zona óptima; descarta falta de selenio hoy.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actionable Checklist for Doctor Visit -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold">Checklist de próximos estudios para conversar con tu médico</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Marcá los que ya coordinaste o querés priorizar en la próxima orden (siempre extracción 07:30–08:30 hs en ayunas).</p>
+          </div>
+          <span id="checklist-counter" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">0 / 8</span>
+        </div>
+        <div id="checklist-items" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EVOLUCION HISTORICA -->
+    <section id="tab-evolucion" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <span class="text-xs text-[var(--muted-foreground)]">Pasá el cursor o tocá cualquier punto para ver fecha, valor exacto y contexto.</span>
+        <div class="flex flex-wrap gap-3 text-xs">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--chart-1)"></span>Serie 1</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--chart-2)"></span>Serie 2</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--chart-3)"></span>Serie 3</span>
+        </div>
+      </div>
+      <div id="charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 4: ECOGRAFIAS TIROIDES -->
+    <section id="tab-eco" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+        <h2 class="text-sm font-semibold">Progresión ecográfica tiroidea (2020 → 2026)</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Entre 2020 y 2022 el parénquima fue consistentemente <strong>homogéneo y sin adenopatías</strong> (solo quistes coloides estables de 5–6 mm). En <strong>septiembre 2026</strong> aparecen por primera vez cambios parenquimatosos (ecoestructura heterogénea, perfusión disminuida y adenopatías peritiroideas) que motivan el comentario de <strong>"hallazgo sugestivo de tiroiditis de Hashimoto"</strong>. No hay nódulos sólidos.
+        </p>
+      </div>
+      <div id="eco-timeline" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 5: TABLA COMPLETA -->
+    <section id="tab-tabla" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex flex-wrap gap-1.5" id="table-filters"></div>
+          <input id="table-search" type="search" placeholder="Buscar biomarcador (ej. T3, LDL, Selenio)..." class="px-3 py-1.5 text-xs rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] w-full sm:w-64 focus:outline-none" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr id="table-head" class="border-b border-[var(--border)] text-[var(--muted-foreground)]"></tr>
+            </thead>
+            <tbody id="table-body" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ======= DATA =======
+    const DATES = ["2018-11-28", "2020-03-10", "2022-01-28", "2022-06-10", "2024-05-22", "2026-04-04", "2026-09-23", "2026-10-21"];
+    const DATE_LABELS = ["Nov 18", "Mar 20", "Ene 22", "Jun 22", "May 24", "Abr 26*", "Sep 26", "Oct 26"];
+
+    const BIOMARKERS = [
+      // Tiroides
+      { id: "tsh", cat: "Tiroides", name: "TSH", unit: "uU/mL", refMin: 0.27, refMax: 4.20, optMin: 0.5, optMax: 2.5, vals: [6.07, 2.83, 4.77, 2.22, 3.17, 1.61, 3.06, null], status: "warn", note: "Histórico fluctuante (picos 6.07 y 4.77). Abr 26 a las 10:52hs." },
+      { id: "t3", cat: "Tiroides", name: "T3 Total", unit: "ng/dL", refMin: 80.0, refMax: 200.0, optMin: 100, optMax: 160, vals: [null, null, null, 79.8, 90.79, 86.5, 73.4, null], status: "err", note: "Por debajo del límite inferior (73.4). Pendiente T3 Libre y rT3." },
+      { id: "t4l", cat: "Tiroides", name: "T4 Libre", unit: "ng/dL", refMin: 0.80, refMax: 2.20, optMin: 1.1, optMax: 1.7, vals: [1.13, 1.15, 1.43, 1.56, null, 1.63, 1.31, null], status: "ok", note: "En rango normal, descendió levemente de 1.63 → 1.31." },
+
+      // Eje Androgénico
+      { id: "testo", cat: "Andrógenos", name: "Testosterona Total", unit: "ng/mL", refMin: 2.49, refMax: 8.36, optMin: 5.0, optMax: 8.0, vals: [null, null, null, null, 4.19, 3.33, 3.57, null], status: "warn", note: "Tercil inferior (357 ng/dL). Abr 26 (3.33) fue a las 10:52hs." },
+      { id: "testo_l", cat: "Andrógenos", name: "Testosterona Libre (Vermeulen)", unit: "pg/mL", refMin: 62.0, refMax: 184.0, optMin: 95, optMax: 160, vals: [null, null, null, null, null, null, 68.2, null], status: "warn", note: "Al borde del límite inferior (62.0). SHBG estimada ~30–35 nmol/L." },
+      { id: "lh", cat: "Andrógenos", name: "LH", unit: "mUI/mL", refMin: 1.7, refMax: 8.6, optMin: 3.0, optMax: 6.5, vals: [null, null, null, null, null, null, null, 5.0], status: "ok", note: "Estímulo hipofisario conservado (rango medio)." },
+      { id: "fsh", cat: "Andrógenos", name: "FSH", unit: "mUI/mL", refMin: 1.5, refMax: 12.4, optMin: 2.0, optMax: 8.0, vals: [null, null, null, null, null, null, null, 3.8], status: "ok", note: "Normal." },
+      { id: "e2", cat: "Andrógenos", name: "Estradiol (E2)", unit: "pg/mL", refMin: 5.0, refMax: 66.0, optMin: 18, optMax: 35, vals: [null, null, null, null, null, null, null, 23], status: "ok", note: "Óptimo. Descarta aromatización excesiva." },
+      { id: "prl", cat: "Andrógenos", name: "Prolactina", unit: "ng/mL", refMin: 4.0, refMax: 15.2, optMin: 4.0, optMax: 12.0, vals: [null, null, null, null, null, null, null, 7.9], status: "ok", note: "Normal. Descarta hiperprolactinemia." },
+
+      // Metabolismo / Glucemia
+      { id: "glu", cat: "Metabolismo", name: "Glucemia en ayunas", unit: "g/L", refMin: 0.70, refMax: 1.00, optMin: 0.75, optMax: 0.95, vals: [0.94, 0.78, 0.86, null, 1.04, 0.93, 1.12, null], status: "warn", note: "1.12 en ayunas (Sep 26), pero HbA1c 5.3% y post-desayuno 0.82." },
+      { id: "glu2h", cat: "Metabolismo", name: "Glucemia 2hs post-desayuno", unit: "g/L", refMin: 0.70, refMax: 1.40, optMin: 0.75, optMax: 1.10, vals: [null, null, null, null, null, null, null, 0.82], status: "ok", note: "Excelente respuesta postprandial (descarta intolerancia)." },
+      { id: "hba1c", cat: "Metabolismo", name: "HbA1c", unit: "%", refMin: 4.0, refMax: 5.7, optMin: 4.6, optMax: 5.4, vals: [null, null, null, null, null, null, 5.3, null], status: "ok", note: "Excelente control glucémico promedio de 3 meses." },
+      { id: "ins", cat: "Metabolismo", name: "Insulina plasmática", unit: "uU/mL", refMin: 2.6, refMax: 24.9, optMin: 3.0, optMax: 8.0, vals: [null, null, null, null, 6.27, null, 6.80, null], status: "ok", note: "Muy buena sensibilidad insulínica." },
+      { id: "homa", cat: "Metabolismo", name: "HOMA-IR", unit: "índice", refMin: 0.5, refMax: 2.5, optMin: 0.5, optMax: 1.9, vals: [null, null, null, null, 1.61, null, 1.88, null], status: "ok", note: "< 2.50: insulino-resistencia altamente improbable." },
+
+      // Lípidos
+      { id: "col", cat: "Lípidos", name: "Colesterol Total", unit: "mg/dL", refMin: 120, refMax: 200, optMin: 150, optMax: 200, vals: [193, 203, 206, null, 200, 199, 224, null], status: "warn", note: "Subió de 199 → 224 al bajar T3." },
+      { id: "ldl", cat: "Lípidos", name: "Colesterol LDL", unit: "mg/dL", refMin: 50, refMax: 116, optMin: 60, optMax: 115, vals: [125, 131, 139, null, 125, 126, 146, null], status: "warn", note: "Subió de 126 → 146. Muy sensible a la caída de T3." },
+      { id: "hdl", cat: "Lípidos", name: "Colesterol HDL", unit: "mg/dL", refMin: 40, refMax: 90, optMin: 55, optMax: 85, vals: [42, 41, 45, null, 56, 58, 61, null], status: "ok", note: "Excelente tendencia ascendente (41 → 61)." },
+      { id: "tg", cat: "Lípidos", name: "Triglicéridos", unit: "mg/dL", refMin: 30, refMax: 150, optMin: 40, optMax: 90, vals: [132, 155, 110, null, 91, 65, 74, null], status: "ok", note: "Excelente descenso (155 → 74). Ratio TG/HDL = 1.21." },
+
+      // Vitaminas y Minerales
+      { id: "se", cat: "Micronutrientes", name: "Selenio plasmático", unit: "ug/dL", refMin: 7.0, refMax: 15.0, optMin: 10.5, optMax: 14.0, vals: [null, null, null, null, null, 7.6, 12.7, null], status: "ok", note: "Gran mejora (7.6 → 12.7). Ya está en zona óptima." },
+      { id: "vitd", cat: "Micronutrientes", name: "Vitamina D (25-OH)", unit: "ng/mL", refMin: 30.0, refMax: 100.0, optMin: 45, optMax: 65, vals: [null, null, null, null, 31.29, 31.07, 34.9, null], status: "warn", note: "Suficiente (>30), pero subóptima respecto a objetivo 45–60." },
+      { id: "b12", cat: "Micronutrientes", name: "Vitamina B12", unit: "pg/mL", refMin: 200, refMax: 900, optMin: 500, optMax: 800, vals: [null, null, null, null, 647.4, 599.5, 526.0, null], status: "ok", note: "Normal, con tendencia levemente descendente (647 → 526)." },
+      { id: "mg", cat: "Micronutrientes", name: "Magnesio plasmático", unit: "mg/dL", refMin: 1.60, refMax: 2.60, optMin: 2.0, optMax: 2.4, vals: [null, null, null, null, null, 1.98, null, null], status: "ok", note: "Normal (límite medio-bajo). El sérico no refleja bien depósito intracelular." },
+
+      // Hemograma / Renal / Hepático
+      { id: "hb", cat: "Hemograma y Órganos", name: "Hemoglobina", unit: "g/dL", refMin: 13.5, refMax: 17.0, optMin: 14.5, optMax: 16.5, vals: [14.2, 13.8, 14.2, null, 15.0, 15.3, 15.6, null], status: "ok", note: "Sólida mejora progresiva (13.8 → 15.6)." },
+      { id: "creat", cat: "Hemograma y Órganos", name: "Creatinina", unit: "mg/dL", refMin: 0.70, refMax: 1.20, optMin: 0.75, optMax: 1.15, vals: [1.13, 1.22, 1.16, null, 0.95, 1.18, 1.14, null], status: "ok", note: "Estable en 0.95–1.22 (compatible con masa muscular / ejercicio)." },
+      { id: "got", cat: "Hemograma y Órganos", name: "GOT (AST)", unit: "U/L", refMin: 10, refMax: 50, optMin: 10, optMax: 35, vals: [null, 24, 32, null, 19, 15, 30, null], status: "ok", note: "Hepatograma normal." },
+      { id: "gpt", cat: "Hemograma y Órganos", name: "GPT (ALT)", unit: "U/L", refMin: 10, refMax: 50, optMin: 10, optMax: 35, vals: [null, 31, 17, null, 20, 10, 28, null], status: "ok", note: "Hepatograma normal." },
+      { id: "k", cat: "Hemograma y Órganos", name: "Potasio", unit: "mEq/L", refMin: 3.0, refMax: 5.0, optMin: 3.8, optMax: 4.8, vals: [null, null, 4.53, null, null, null, 5.0, null], status: "ok", note: "En límite superior (5.0), sin significado aislado si función renal estable." },
+      { id: "ers", cat: "Hemograma y Órganos", name: "ERS (1ª hora)", unit: "mm", refMin: 0, refMax: 15, optMin: 0, optMax: 10, vals: [4, 5, 2, null, null, 2, 3, null], status: "ok", note: "Sin inflamación sistémica." }
+    ];
+
+    const CHECKLIST = [
+      { id: "c1", prio: "Alta", title: "Anticuerpos Anti-TPO (ATPO) y Anti-Tiroglobulina (ATG)", why: "Confirmar o descartar Tiroiditis de Hashimoto tras los hallazgos de la ecografía de Sep 2026 y picos previos de TSH." },
+      { id: "c2", prio: "Alta", title: "T3 Libre (FT3) + T3 Reversa (rT3)", why: "Saber si la T3 biológicamente activa está baja y si la T4 se está desviando a rT3 por estrés/cortisol o déficit energético." },
+      { id: "c3", prio: "Alta", title: "SHBG directa + Testosterona Total/Libre (07:30–08:30 hs)", why: "Medir SHBG directamente (sin estimar) y confirmar Testo Total y Libre con extracción temprana y descanso adecuado." },
+      { id: "c4", prio: "Alta", title: "Cortisol matutino (08:00 hs) y/o Cortisol salival nocturno", why: "Evaluar si el estrés/cortisol explica la tríada: glucemia ayunas 1.12 (con HbA1c 5.3%), T3 baja y Testosterona baja." },
+      { id: "c5", prio: "Media", title: "Ferritina + Ferremia + Saturación de Transferrina", why: "Nunca medidos en 8 años. La ferritina baja frena la enzima peroxidasa tiroidea y la conversión T4→T3." },
+      { id: "c6", prio: "Media", title: "Zinc plasmático + Yoduria (si el endocrinólogo lo indica)", why: "El zinc es cofactor directo de la esteroidogénesis testicular (Leydig) y de las desyodasas tiroideas." },
+      { id: "c7", prio: "Media", title: "Evaluación de sueño / apnea del sueño (si hay ronquidos o cansancio)", why: "La fragmentación del sueño reduce drásticamente el pico nocturno de testosterona y eleva el cortisol matutino." },
+      { id: "c8", prio: "Opcional", title: "Ecografía Doppler testicular (evaluar con urólogo/endocrinólogo)", why: "Descartar varicocele subclínico ante LH normal-media (5.0) con Testosterona en tercil inferior (3.57)." }
+    ];
+
+    const ECOS = [
+      {
+        fecha: "07 Jul 2020", prof: "Dr. Juan M. Cristófoli", badge: "Normal", badgeCls: "pill-ok",
+        tamano: "Conservado", parenquima: "Homogéneo, ecogenicidad normal",
+        medidas: "LD: 42×15×16 mm · LI: 42×17×18 mm · Istmo: 2.7 mm",
+        quistes: "LD: 5 quistes coloides (5 mm) · LI: 2 quistes (5 y 6 mm)",
+        vascular: "No evaluado", adeno: "Sin adenopatías cervicales",
+        resumen: "Base estructural limpia: glándula homogénea con quistes coloides simples."
+      },
+      {
+        fecha: "02 Feb 2021", prof: "Dr. Juan M. Cristófoli", badge: "Leve aumento", badgeCls: "pill-info",
+        tamano: "Levemente aumentada", parenquima: "Homogéneo, ecogenicidad normal",
+        medidas: "LD: 46×16×14 mm · LI: 48×16×16 mm · Istmo: 2.5 mm",
+        quistes: "LD: 5 coloides (hasta 5 mm) · LI: 2 (5 y 6 mm)",
+        vascular: "No evaluado", adeno: "Sin adenopatías cervicales",
+        resumen: "Leve incremento longitudinal respecto a 2020; parénquima aún homogéneo."
+      },
+      {
+        fecha: "25 Ene 2022", prof: "Dr. Juan M. Cristófoli", badge: "Estable", badgeCls: "pill-info",
+        tamano: "Levemente aumentada", parenquima: "Homogéneo, ecogenicidad normal",
+        medidas: "LD: 42×14×15 mm · LI: 44×14×12 mm · Istmo: 1.9 mm",
+        quistes: "LD: 5 coloides (hasta 6 mm) · LI: 2 (5 y 6 mm)",
+        vascular: "No evaluado", adeno: "Sin adenopatías cervicales",
+        resumen: "Sin cambios relevantes; 3 días después el lab mostró TSH 4.77 (alta)."
+      },
+      {
+        fecha: "14 Sep 2026", prof: "Dr. Adrián Jagou Yuschak (IMED)", badge: "Sugestivo Hashimoto", badgeCls: "pill-err",
+        tamano: "Conservado", parenquima: "Ligeramente heterogéneo; istmo irregular",
+        medidas: "LD: 45×12.3×13.6 mm · LI: 41.3×12.8×10 mm · Istmo: 2.6 mm",
+        quistes: "LD polo inf: 3 simples (6.8, 7.8, 7.7 mm) · LI: 2 simples (5.6, 5.8 mm). Sin nódulos sólidos.",
+        vascular: "Power-Angio: perfusión ligeramente disminuida",
+        adeno: "Adenopatías en íntima relación con ambos polos tiroideos inferiores",
+        resumen: "Cambio clave: por primera vez aparece heterogeneidad + perfusión disminuida + adenopatías peritiroideas sugestivas de tiroiditis de Hashimoto."
+      }
+    ];
+
+    // ======= HELPERS =======
+    function latestVal(b) {
+      for (let i = b.vals.length - 1; i >= 0; i--) {
+        if (b.vals[i] !== null) return { val: b.vals[i], idx: i, date: DATE_LABELS[i] };
+      }
+      return null;
+    }
+
+    function pillFor(status) {
+      if (status === "err") return { cls: "pill-err", label: "Bajo / Alerta" };
+      if (status === "warn") return { cls: "pill-warn", label: "Subóptimo / Vigilar" };
+      return { cls: "pill-ok", label: "Óptimo / Normal" };
+    }
+
+    // ======= RENDER TAB 1: SYSTEM CARDS =======
+    function renderSystemCards() {
+      const container = document.getElementById("system-cards");
+      const cats = ["Tiroides", "Andrógenos", "Metabolismo", "Lípidos", "Micronutrientes", "Hemograma y Órganos"];
+      container.innerHTML = cats.map(cat => {
+        const items = BIOMARKERS.filter(b => b.cat === cat);
+        const rows = items.map(b => {
+          const lat = latestVal(b);
+          if (!lat) return "";
+          const spanMin = Math.min(b.refMin * 0.7, lat.val * 0.9);
+          const spanMax = Math.max(b.refMax * 1.15, lat.val * 1.1);
+          const pct = v => Math.max(2, Math.min(98, ((v - spanMin) / (spanMax - spanMin)) * 100));
+          const optL = pct(b.optMin);
+          const optW = Math.max(4, pct(b.optMax) - optL);
+          const pin = pct(lat.val);
+          const pinColor = b.status === "err" ? "var(--error)" : b.status === "warn" ? "var(--warning)" : "var(--success)";
+
+          return `
+            <div class="py-2.5 border-b border-[var(--card-border)] last:border-b-0 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <span class="font-medium text-[var(--foreground)]">${b.name}</span>
+                  <span class="text-[var(--muted-foreground)] ml-1">(${lat.date})</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-mono font-semibold tabular-nums">${lat.val} <span class="font-normal text-[var(--muted-foreground)]">${b.unit}</span></span>
+                </div>
+              </div>
+              <div class="gauge-track" title="Rango ref: ${b.refMin}–${b.refMax} | Óptimo: ${b.optMin}–${b.optMax}">
+                <div class="gauge-opt" style="left:${optL}%; width:${optW}%;"></div>
+                <div class="gauge-pin" style="left:${pin}%; background:${pinColor};"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                <span class="truncate pr-2">${b.note}</span>
+                <span class="shrink-0 font-mono">Ref: ${b.refMin}–${b.refMax}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col">
+            <div class="flex items-center justify-between pb-2 mb-1 border-b border-[var(--border)]">
+              <h3 class="text-sm font-semibold">${cat}</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Banda verde = rango óptimo</span>
+            </div>
+            <div>${rows}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ======= RENDER TAB 2: CHECKLIST =======
+    const checkedState = new Set();
+    function renderChecklist() {
+      const container = document.getElementById("checklist-items");
+      container.innerHTML = CHECKLIST.map(item => {
+        const isChecked = checkedState.has(item.id);
+        const prioCls = item.prio === "Alta" ? "pill-err" : item.prio === "Media" ? "pill-warn" : "pill-info";
+        return `
+          <label class="flex items-start gap-2.5 p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer select-none">
+            <input type="checkbox" data-check="${item.id}" ${isChecked ? "checked" : ""} class="mt-0.5 accent-[var(--primary)] cursor-pointer" />
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-semibold text-[var(--foreground)] ${isChecked ? "line-through opacity-60" : ""}">${item.title}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-xs ${prioCls}">${item.prio}</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">${item.why}</p>
+            </div>
+          </label>
+        `;
+      }).join("");
+      document.getElementById("checklist-counter").textContent = `${checkedState.size} / ${CHECKLIST.length}`;
+      container.querySelectorAll("input[type=checkbox]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) checkedState.add(cb.dataset.check);
+          else checkedState.delete(cb.dataset.check);
+          renderChecklist();
+        });
+      });
+    }
+
+    // ======= RENDER TAB 3: SVG CHARTS =======
+    function buildLineChart({ title, subtitle, series, yMin, yMax, refBand, unit }) {
+      const W = 520, H = 220, padL = 44, padR = 18, padT = 18, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const xPos = idx => padL + (idx / (DATE_LABELS.length - 1)) * plotW;
+      const yPos = v => padT + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+
+      const yTicks = 4;
+      let gridSvg = "";
+      for (let i = 0; i <= yTicks; i++) {
+        const val = yMin + (i / yTicks) * (yMax - yMin);
+        const y = yPos(val);
+        gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />`;
+        gridSvg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${Number.isInteger(val) ? val : val.toFixed(1)}</text>`;
+      }
+
+      let xLabelsSvg = DATE_LABELS.map((lbl, i) =>
+        `<text x="${xPos(i)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${lbl}</text>`
+      ).join("");
+
+      let bandSvg = "";
+      if (refBand) {
+        const yTop = yPos(Math.min(yMax, refBand[1]));
+        const yBot = yPos(Math.max(yMin, refBand[0]));
+        bandSvg = `<rect x="${padL}" y="${yTop}" width="${plotW}" height="${Math.max(0, yBot - yTop)}" fill="var(--success)" fill-opacity="0.10" />`;
+      }
+
+      let pathsSvg = "";
+      let dotsSvg = "";
+      series.forEach(s => {
+        const pts = s.vals.map((v, i) => v !== null ? { x: xPos(i), y: yPos(v), v, lbl: DATE_LABELS[i] } : null).filter(Boolean);
+        if (pts.length > 1) {
+          const d = pts.map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+          pathsSvg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />`;
+        }
+        pts.forEach(p => {
+          dotsSvg += `
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${s.color}" stroke="var(--card)" stroke-width="1.5" class="cursor-pointer chart-dot"
+              data-tip="${s.name}: ${p.v} ${s.unit || unit} (${p.lbl})" />
+          `;
+        });
+      });
+
+      const legendHtml = series.map(s =>
+        `<span class="inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]"><span class="w-2.5 h-2.5 rounded-full" style="background:${s.color}"></span>${s.name}</span>`
+      ).join("");
+
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 relative">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold">${title}</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">${subtitle}</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">${legendHtml}</div>
+          </div>
+          <div class="w-full overflow-x-auto relative">
+            <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[340px]" role="img" aria-label="${title}">
+              ${bandSvg}
+              ${gridSvg}
+              ${xLabelsSvg}
+              ${pathsSvg}
+              ${dotsSvg}
+            </svg>
+            <div class="chart-tip hidden absolute top-2 right-2 px-2.5 py-1 rounded-md text-xs font-mono bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] shadow-sm"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCharts() {
+      const grid = document.getElementById("charts-grid");
+      const getVals = id => BIOMARKERS.find(b => b.id === id).vals;
+      const charts = [
+        {
+          title: "TSH (uU/mL)",
+          subtitle: "Banda verde = rango óptimo (0.5–2.5). Picos en Nov 18 (6.07) y Ene 22 (4.77).",
+          yMin: 0, yMax: 7, refBand: [0.5, 2.5], unit: "uU/mL",
+          series: [{ name: "TSH", vals: getVals("tsh"), color: "var(--chart-1)" }]
+        },
+        {
+          title: "T3 Total (ng/dL)",
+          subtitle: "Ref: 80–200 ng/dL (banda verde). Cayó a 73.4 en Sep 26 pese a Selenio óptimo.",
+          yMin: 60, yMax: 130, refBand: [80, 130], unit: "ng/dL",
+          series: [{ name: "T3 Total", vals: getVals("t3"), color: "var(--chart-2)" }]
+        },
+        {
+          title: "Testosterona Total (ng/mL)",
+          subtitle: "Ref: 2.49–8.36 · Óptimo: 5.0–8.0. *Abr 26 extraído a las 10:52 hs.",
+          yMin: 2, yMax: 7, refBand: [5.0, 7.0], unit: "ng/mL",
+          series: [{ name: "Testo Total", vals: getVals("testo"), color: "var(--chart-3)" }]
+        },
+        {
+          title: "Perfil Lipídico (mg/dL)",
+          subtitle: "Gran mejora de HDL (41→61) y TG (155→74); LDL subió a 146 en Sep 26.",
+          yMin: 30, yMax: 180, refBand: null, unit: "mg/dL",
+          series: [
+            { name: "LDL", vals: getVals("ldl"), color: "var(--chart-1)" },
+            { name: "Triglicéridos", vals: getVals("tg"), color: "var(--chart-2)" },
+            { name: "HDL", vals: getVals("hdl"), color: "var(--chart-3)" }
+          ]
+        },
+        {
+          title: "Glucemia en ayunas (g/L)",
+          subtitle: "Ref: 0.70–1.00. Sep 26: 1.12 en ayunas pero HbA1c 5.3% y post-desayuno 0.82.",
+          yMin: 0.65, yMax: 1.25, refBand: [0.70, 1.00], unit: "g/L",
+          series: [{ name: "Glucemia", vals: getVals("glu"), color: "var(--chart-4)" }]
+        },
+        {
+          title: "T4 Libre (ng/dL) y Hemoglobina (g/dL)",
+          subtitle: "T4L en rango normal (1.13–1.63); descenso reciente de 1.63 → 1.31.",
+          yMin: 0.8, yMax: 2.0, refBand: [1.1, 1.7], unit: "ng/dL",
+          series: [{ name: "T4 Libre", vals: getVals("t4l"), color: "var(--chart-5)" }]
+        }
+      ];
+
+      grid.innerHTML = charts.map(buildLineChart).join("");
+
+      grid.querySelectorAll(".chart-dot").forEach(dot => {
+        const card = dot.closest(".relative");
+        const tip = card.querySelector(".chart-tip");
+        const show = () => {
+          tip.textContent = dot.dataset.tip;
+          tip.classList.remove("hidden");
+        };
+        const hide = () => tip.classList.add("hidden");
+        dot.addEventListener("mouseenter", show);
+        dot.addEventListener("click", show);
+        dot.addEventListener("mouseleave", hide);
+      });
+    }
+
+    // ======= RENDER TAB 4: ECOGRAFIAS =======
+    function renderEcos() {
+      const container = document.getElementById("eco-timeline");
+      container.innerHTML = ECOS.map(e => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+            <div>
+              <div class="text-sm font-semibold text-[var(--foreground)]">${e.fecha}</div>
+              <div class="text-[var(--muted-foreground)]">${e.prof}</div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full font-medium shrink-0 ${e.badgeCls}">${e.badge}</span>
+          </div>
+          <div class="space-y-1.5">
+            <div><span class="text-[var(--muted-foreground)]">Tamaño:</span> <strong class="text-[var(--foreground)]">${e.tamano}</strong></div>
+            <div><span class="text-[var(--muted-foreground)]">Parénquima:</span> <strong class="text-[var(--foreground)]">${e.parenquima}</strong></div>
+            <div><span class="text-[var(--muted-foreground)]">Medidas:</span> <span class="font-mono">${e.medidas}</span></div>
+            <div><span class="text-[var(--muted-foreground)]">Quistes:</span> ${e.quistes}</div>
+            <div><span class="text-[var(--muted-foreground)]">Vascularización:</span> ${e.vascular}</div>
+            <div><span class="text-[var(--muted-foreground)]">Adenopatías:</span> <strong>${e.adeno}</strong></div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">
+            ${e.resumen}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ======= RENDER TAB 5: FULL TABLE =======
+    let activeCat = "Todas";
+    function renderTable() {
+      const cats = ["Todas", "Tiroides", "Andrógenos", "Metabolismo", "Lípidos", "Micronutrientes", "Hemograma y Órganos"];
+      const filterBox = document.getElementById("table-filters");
+      filterBox.innerHTML = cats.map(c => `
+        <button data-cat="${c}" class="px-2.5 py-1 text-xs rounded-md border cursor-pointer ${c === activeCat ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]"}">${c}</button>
+      `).join("");
+      filterBox.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => { activeCat = btn.dataset.cat; renderTable(); });
+      });
+
+      const q = (document.getElementById("table-search").value || "").toLowerCase().trim();
+      const head = document.getElementById("table-head");
+      head.innerHTML = `<th class="py-2 pr-3 font-medium">Biomarcador</th><th class="py-2 px-2 font-medium">Ref.</th>` +
+        DATE_LABELS.map(d => `<th class="py-2 px-2 font-medium text-right whitespace-nowrap">${d}</th>`).join("");
+
+      const filtered = BIOMARKERS.filter(b =>
+        (activeCat === "Todas" || b.cat === activeCat) &&
+        (!q || b.name.toLowerCase().includes(q) || b.cat.toLowerCase().includes(q))
+      );
+
+      const body = document.getElementById("table-body");
+      body.innerHTML = filtered.map(b => {
+        const cells = b.vals.map(v => {
+          if (v === null) return `<td class="py-2 px-2 text-right text-[var(--muted-foreground)] opacity-40">—</td>`;
+          const outOfRef = v < b.refMin || v > b.refMax;
+          const cls = outOfRef ? "font-bold text-[var(--error)]" : "text-[var(--foreground)]";
+          return `<td class="py-2 px-2 text-right font-mono tabular-nums ${cls}">${v}</td>`;
+        }).join("");
+        return `
+          <tr>
+            <td class="py-2 pr-3 whitespace-nowrap">
+              <div class="font-medium text-[var(--foreground)]">${b.name}</div>
+              <div class="text-[var(--muted-foreground)]">${b.cat} · ${b.unit}</div>
+            </td>
+            <td class="py-2 px-2 font-mono text-[var(--muted-foreground)] whitespace-nowrap">${b.refMin}–${b.refMax}</td>
+            ${cells}
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // ======= TABS =======
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.dataset.active = (b.dataset.tab === target ? "true" : "false"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + target));
+      });
+    });
+
+    document.getElementById("table-search").addEventListener("input", renderTable);
+
+    // Init
+    renderSystemCards();
+    renderChecklist();
+    renderCharts();
+    renderEcos();
+    renderTable();
+  </script>
+</body>
+</html>

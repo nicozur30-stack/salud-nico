@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de Acción — Tiroides (T3 / Hashimoto) y Testosterona</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b0f0c;
+      --content: #101612;
+      --card: #141c16;
+      --sidebar: #111813;
+      --border: #263529;
+      --card-border: #223025;
+      --foreground: #e7ede5;
+      --muted-foreground: #93a594;
+      --placeholder: #627364;
+      --primary: #7be06c;
+      --primary-foreground: #0b0f0c;
+      --success: #5fd36a;
+      --warning: #e5a93c;
+      --error: #e56b55;
+      --chart-1: #7be06c;
+      --chart-2: #5ea3e8;
+      --chart-3: #e5a93c;
+      --chart-4: #e56b55;
+      --chart-5: #b287f0;
+      --chart-6: #4ecdc4;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+    .tab-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-ok {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+    }
+    .pill-warn {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .pill-err {
+      background: color-mix(in srgb, var(--error) 16%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+    .pill-info {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-lg sm:text-xl font-semibold tracking-tight">Guía de Acción — Tiroides y Testosterona</h1>
+          <span class="text-xs font-medium px-2.5 py-0.5 rounded-full pill-info">Cruce: Labs + Big Boss</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Protocolo práctico de 12 semanas para frenar el deterioro tiroideo (Hashimoto / T3 73.4), potenciar la conversión T4→T3 y levantar tu Testosterona (3.57 / Libre 68.2).
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <a href="index.html" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--primary)] font-medium no-underline hover:opacity-80">← Hub Salud</a>
+        <span class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">1.89 m · 90.5 kg</span>
+        <span class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">Levotiroxina activa</span>
+      </div>
+    </header>
+
+    <!-- Medical Guardrail Banner -->
+    <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] px-3.5 py-2.5 text-xs text-[var(--muted-foreground)] flex items-start gap-2.5">
+      <span class="font-semibold text-[var(--warning)] shrink-0">Importante:</span>
+      <span>Esta guía ataca los <strong>factores modificables</strong> (nutrición, absorción de levotiroxina, entrenamiento, cafeína, sueño y suplementación) y te prepara para una <strong>segunda opinión con otro endocrinólogo</strong>. <strong>Nunca modifiques la dosis de levotiroxina por tu cuenta</strong> sin indicación médica.</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+      <button class="tab-btn px-3.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer" data-tab="hallazgos" data-active="true">
+        1. Los 4 Frenos en Big Boss
+      </button>
+      <button class="tab-btn px-3.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer" data-tab="tiroides" data-active="false">
+        2. Plan Tiroides &amp; T3
+      </button>
+      <button class="tab-btn px-3.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer" data-tab="testo" data-active="false">
+        3. Plan Testosterona &amp; Gym
+      </button>
+      <button class="tab-btn px-3.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer" data-tab="ruta" data-active="false">
+        4. Plan 12 Semanas + Médico
+      </button>
+    </nav>
+
+    <!-- TAB 1: LOS 4 FRENOS DETECTADOS EN BIG BOSS -->
+    <section id="tab-hallazgos" class="tab-panel space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2.5">
+        <h2 class="text-base font-semibold">¿Se puede mitigar lo de la tiroides? Sí — y tu app Big Boss reveló el eslabón perdido</h2>
+        <p class="text-sm text-[var(--foreground)] leading-relaxed">
+          Entrenás con una constancia admirable (20+ toneladas por sesión, fuerza en alza), pero al cruzar tus laboratorios con tus registros de <strong>Big Boss</strong> saltó a la vista algo que el médico nunca vio: <strong>estás combinando dieta cetogénica estricta (25–50 g de carbos) + proteína al 39% de tus calorías (195 g en ~2.000 kcal) + entrenamiento pesado 4 veces por semana + cafeína muy alta (500–800 mg/día)</strong> mientras tomás monoterapia con levotiroxina (T4). Esa combinación es una receta fisiológica directa para <strong>hundir la T3 y frenar la Testosterona</strong>, aun teniendo buena sensibilidad a la insulina.
+        </p>
+      </div>
+
+      <!-- 4 Smoking Guns Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">Freno #1 · Keto estricta + 39% proteína</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full pill-err shrink-0">Impacto Máximo</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            En tus registros de nov–dic 2026 comiste entre <strong>2 g y 50 g de carbos/día</strong> con <strong>195 g de proteína (~39% de las calorías)</strong> y déficit calórico (~2.000–2.150 kcal para 1,89 m y 91 kg).
+          </p>
+          <ul class="text-xs space-y-1.5 text-[var(--foreground)] list-disc pl-4">
+            <li><strong>Sobre tu T3:</strong> La enzima hepática que convierte tu levotiroxina (T4) en T3 activa (<em>desyodasa D1</em>) depende de glucógeno hepático e insulina. En keto estricta, la T3 cae 15–30% incluso con selenio óptimo (12.7).</li>
+            <li><strong>Sobre tu Testosterona:</strong> Meta-análisis clínicos (Whittaker &amp; Harris 2022) muestran que <strong>dietas bajas en carbos con &gt;35% de proteína</strong> reducen significativamente la testosterona basal y elevan el cortisol.</li>
+            <li><strong>La prueba a tu favor:</strong> Tu prueba post-desayuno con bizcochos y dulce de leche dio <strong>0.82 g/L</strong> y tu HbA1c es <strong>5.3%</strong>. <strong>No tenés resistencia insulínica</strong>: no necesitás keto para controlar la glucosa.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">Freno #2 · Levotiroxina + Café + Hashimoto sin anticuerpos</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full pill-err shrink-0">Impacto Alto</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Anotaste que tomás la levotiroxina <em>"45 minutos antes de tomar un café solo"</em>, y tu TSH matutina sigue en <strong>3.06–3.17 uU/mL</strong> con T3 en <strong>73.4</strong> y eco sugestiva de Hashimoto.
+          </p>
+          <ul class="text-xs space-y-1.5 text-[var(--foreground)] list-disc pl-4">
+            <li><strong>Absorción:</strong> El café negro reduce la absorción intestinal de levotiroxina hasta un 25–30% si se toma muy cerca. El margen seguro mínimo es <strong>60 minutos completos</strong> (o pasar la toma a la noche).</li>
+            <li><strong>Dosis/Conversión:</strong> Con TSH en 3.06 y T4L bajando (1.63→1.31), otro endocrinólogo podría evaluar si tu dosis actual de T4 quedó corta o si hay autoinmunidad activa (faltan Anti-TPO y Anti-TG).</li>
+            <li><strong>Extracción:</strong> En el próximo análisis, sacate sangre <strong>antes</strong> de tomar la pastilla de la mañana.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">Freno #3 · Cafeína (500–820 mg/día) y Cortisol</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full pill-warn shrink-0">Impacto Medio-Alto</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            En Big Boss varios días sumaste <strong>1 L de mate (500 mg) + 2 a 4 cafés (160–320 mg)</strong>, superando ampliamente el límite seguro EFSA de 400 mg/día, a veces hasta las 16–21 hs.
+          </p>
+          <ul class="text-xs space-y-1.5 text-[var(--foreground)] list-disc pl-4">
+            <li>Mantiene el eje HPA (cortisol/adrenalina) encendido, lo que bloquea la conversión T4→T3, aumenta T3 reversa y frena las células de Leydig.</li>
+            <li>Deteriora la arquitectura de sueño profundo (aunque duermas 7–8 h, varias noches las marcaste <em>regular</em> o <em>mal</em>), y la testosterona se fabrica justamente en sueño profundo.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">Freno #4 · Alcohol episódico + Vitamina D / Cofactores</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full pill-warn shrink-0">Corregible</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            En septiembre hubo fines de semana de ~100 g de etanol (botella de vino + IPA o 3 L cerveza), aunque en octubre lograste 21 días en cero. Con <strong>Vitamina D</strong>, empezaste 10.000 UI/día cerca del 20/09 (3 días antes del lab de 34.9), así que 34.9 era tu base previa.
+          </p>
+          <ul class="text-xs space-y-1.5 text-[var(--foreground)] list-disc pl-4">
+            <li><strong>Alcohol:</strong> Un episodio &gt;60 g de etanol deprime la testosterona durante 24–72 h y sobrecarga el hígado (donde ocurre gran parte de la conversión T4→T3).</li>
+            <li><strong>Vitamina D (¡controlar ahora!):</strong> Si llevás ~3 meses tomando 10.000 UI/día desde el 20/09, <strong>pedí 25-OH Vitamina D en el próximo análisis</strong> para confirmar que estés en rango óptimo (50–70 ng/mL) y no pasarte del techo (&gt;100 ng/mL).</li>
+            <li><strong>Selenio:</strong> ¡Ojo! Ya subió a <strong>12.7 ug/dL</strong> (óptimo). <strong>No sigas tomando suplemento alto de selenio</strong>; el exceso también puede alterar la tiroides.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison: Current vs Target Macros -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold">Cambio clave en Big Boss: de Keto-Alta Proteína a Recomposición Pro-Tiroides / Pro-Testosterona</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Mismas calorías (~2.250–2.350 kcal), mejor reparto hormonal. Calculado para 90,5 kg y 4 días de gimnasio.</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full pill-ok">Sin subir de peso</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="font-semibold text-[var(--error)]">Protocolo Actual (Big Boss v3.0 · Keto)</div>
+            <div class="grid grid-cols-3 gap-2 font-mono">
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Proteína</div><strong class="text-sm">195 g</strong><div class="text-[var(--error)]">~37–39%</div></div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Carbos</div><strong class="text-sm">25–50 g</strong><div class="text-[var(--error)]">~5–9%</div></div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Grasas</div><strong class="text-sm">140–155 g</strong><div class="text-[var(--warning)]">~55%</div></div>
+            </div>
+            <p class="text-[var(--muted-foreground)]">Efecto: frena desyodasa D1 (↓ T3), eleva cortisol intra-entreno, proteína &gt;35% frena testosterona, exceso de grasa saturada (queso/chorizo) sube LDL a 146.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="font-semibold text-[var(--success)]">Propuesta Pro-T3 &amp; Pro-Testosterona (12 semanas)</div>
+            <div class="grid grid-cols-3 gap-2 font-mono">
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Proteína</div><strong class="text-sm">165–175 g</strong><div class="text-[var(--success)]">~29% (1.9 g/kg)</div></div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Carbos</div><strong class="text-sm">150–190 g</strong><div class="text-[var(--success)]">~28–32%</div></div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Grasas</div><strong class="text-sm">85–95 g</strong><div class="text-[var(--success)]">~36% limpias</div></div>
+            </div>
+            <p class="text-[var(--muted-foreground)]">Efecto: reactiva conversión T4→T3, baja cortisol post-gym, aporta colesterol/grasas monoinsaturadas suficientes para esteroidogénesis sin disparar LDL, y sostiene el músculo intacto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PLAN TIROIDES & T3 -->
+    <section id="tab-tiroides" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2">
+        <h2 class="text-base font-semibold">¿Cómo mitigar la tiroides (Hashimoto) y evitar que empeoren tus marcadores?</h2>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          Si se confirma Tiroiditis de Hashimoto (con Anti-TPO / Anti-TG), no se "cura" con una pastilla mágica, pero <strong>sí se puede frenar muchísimo su inflamación y optimizar cómo tu cuerpo aprovecha la hormona</strong>. Tu objetivo tiene 3 frentes: (1) absorber el 100% de tu levotiroxina, (2) reactivar la conversión T4→T3, y (3) bajar los disparadores autoinmunes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold">1. Blindar la absorción de Levotiroxina</h3>
+            <span class="px-2 py-0.5 rounded-full pill-err">Regla de oro</span>
+          </div>
+          <ul class="space-y-2 text-[var(--muted-foreground)] list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">Separar 60 minutos reales del café:</strong> Aunque sea café negro solo, la cafeína y los polifenoles secuestran la levotiroxina en el intestino. Tomala apenas abrís los ojos con un vaso grande de agua y esperá 60 min para el café/mate.</li>
+            <li><strong class="text-[var(--foreground)]">Opción alternativa (toma nocturna):</strong> Si te cuesta esperar 60 min a la mañana, varios ensayos clínicos muestran igual o mejor absorción tomando la levotiroxina <strong>al acostarte (3+ horas después de cenar)</strong>. Consultalo con tu endocrinólogo.</li>
+            <li><strong class="text-[var(--foreground)]">Separar 4 horas de minerales:</strong> Calcio (lácteos/queso), hierro, magnesio y zinc bloquean la levotiroxina. Nunca los tomes a la mañana junto con la pastilla.</li>
+            <li><strong class="text-[var(--foreground)]">Día de análisis de sangre:</strong> Siempre extraé sangre a las 07:30–08:30 hs <strong>ANTES</strong> de tomar la levotiroxina de ese día (te la llevás y la tomás al salir del lab).</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold">2. Reactivar la conversión T4 → T3</h3>
+            <span class="px-2 py-0.5 rounded-full pill-warn">Clave para T3 73.4</span>
+          </div>
+          <ul class="space-y-2 text-[var(--muted-foreground)] list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">Devolver carbohidratos limpios (150–190 g/día):</strong> Papa, batata, arroz blanco/integral, frutas (banana, naranja, frutillas), avena. Priorizalos en <strong>pre-entreno, post-entreno y cena</strong> (carbos en la cena bajan el cortisol nocturno y mejoran el sueño).</li>
+            <li><strong class="text-[var(--foreground)]">No hagas déficit agresivo ahora:</strong> Si comés muy por debajo de tu gasto (2.000 kcal con 91 kg y 4 días de pesas), tu cuerpo apaga la T3 como mecanismo de ahorro energético ("freno metabólico"). Comé en mantenimiento o déficit muy suave (~2.250–2.400 kcal) mientras recuperás T3.</li>
+            <li><strong class="text-[var(--foreground)]">Pausar el Selenio suplementado:</strong> Ya estás en <strong>12.7 ug/dL</strong> (ref 7–15). Mantenelo con alimentación (huevos, carne, pescado o 1–2 castañas de Pará/semana), sin dosis altas en cápsula.</li>
+            <li><strong class="text-[var(--foreground)]">Medir Ferritina y Zinc:</strong> Sin ferritina adecuada (ideal &gt;70 ng/mL en hombres) ni zinc, la conversión T4→T3 se traba igual.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold">3. Frenar la inflamación autoinmune (Hashimoto)</h3>
+            <span class="px-2 py-0.5 rounded-full pill-info">Protección a largo plazo</span>
+          </div>
+          <ul class="space-y-2 text-[var(--muted-foreground)] list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">Llevar Vitamina D a 50–60 ng/mL:</strong> La vitamina D es un inmunomodulador directo en Hashimoto. Tomá Vitamina D3 (ej. 4.000–5.000 UI/día consistentes o lo que indique tu médico) <strong>siempre junto con una comida con grasa</strong> (huevos/palta/oliva) + Vitamina K2 y Magnesio a la noche, y chequeá en 3 meses por qué no subió antes.</li>
+            <li><strong class="text-[var(--foreground)]">Evitar excesos de yodo:</strong> No tomes algas (kelp, espirulina) ni multivitamínicos con mega-dosis de yodo; en Hashimoto el exceso de yodo puede empeorar el ataque autoinmune.</li>
+            <li><strong class="text-[var(--foreground)]">Bajar grasas inflamatorias/embutidos:</strong> Reducir chorizo, mortadela y excesos de queso cremoso (que además te subieron el LDL a 146) y priorizar aceite de oliva extra virgen, palta, huevos y pescado (omega-3).</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold">4. Qué revisar con el nuevo endocrinólogo</h3>
+            <span class="px-2 py-0.5 rounded-full pill-ok">Decisión médica</span>
+          </div>
+          <ul class="space-y-2 text-[var(--muted-foreground)] list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">Confirmar diagnóstico:</strong> Con Anti-TPO y Anti-TG en mano + la ecografía de septiembre 2026.</li>
+            <li><strong class="text-[var(--foreground)]">TSH objetivo personalizado:</strong> Muchos pacientes en levotiroxina siguen sintomáticos o con LDL/T3 subóptimos con TSH &gt;3.0 y mejoran ajustando la dosis para ubicar la TSH entre <strong>1.0 y 2.0 uU/mL</strong>.</li>
+            <li><strong class="text-[var(--foreground)]">T3 Libre + T3 Reversa:</strong> Si tras corregir carbos, absorción y ferritina tu <strong>T3 Libre</strong> sigue baja con T4L normal-alta, un endocrinólogo actualizado puede evaluar terapia combinada (T4 + microdosis de T3) o ajuste fino de T4.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PLAN TESTOSTERONA & GYM -->
+    <section id="tab-testo" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2">
+        <h2 class="text-base font-semibold">Plan para levantar Testosterona (Total 3.57 → &gt;5.5 · Libre 68.2 → &gt;100)</h2>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          La buena noticia de tu perfil de octubre 2026 es enorme: <strong>tu eje hipofisario está sano</strong> (LH 5.0, FSH 3.8, Prolactina 7.9, Estradiol 23). Eso significa que tenés mucho margen de mejora natural atacando los frenos periféricos (T3 baja, dieta keto/hiperproteica, cortisol, cafeína y alcohol).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-semibold">Ajustes concretos a tu Big Boss (Gimnasio)</h3>
+          <ul class="space-y-2 text-[var(--muted-foreground)] list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">Mantené el v3.1 de 6 ejercicios (45–55 min):</strong> Fue un acierto enorme cortar el Bloque D. Sesiones de más de 60–75 min elevan el ratio cortisol/testosterona.</li>
+            <li><strong class="text-[var(--foreground)]">Dejá 1–2 reps en reserva (RIR 1–2):</strong> En septiembre/octubre marcaste casi el 100% de los ejercicios <em>al límite</em>. Llevá al fallo real solo la <strong>última serie</strong> de ejercicios de aislamiento; en prensa, hack, press y remos dejá 1–2 en recámara para proteger el sistema nervioso.</li>
+            <li><strong class="text-[var(--foreground)]">Carbos pre y post-entreno:</strong> 40–60 g de carbos 60–90 min antes de entrenar (ej. banana + avena o pan/arroz) y 50–70 g después. Baja dramáticamente el cortisol intra-sesión y acelera la recuperación de marcas post-meñique.</li>
+            <li><strong class="text-[var(--foreground)]">Caminata post-pesas (20 min):</strong> Mantenela: baja estrés simpático y quema grasa abdominal sin disparar cortisol.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-semibold">Cafeína, Sueño y Alcohol (Eje Cortisol)</h3>
+          <ul class="space-y-2 text-[var(--muted-foreground)] list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">Techo duro de cafeína: ≤ 350–400 mg/día:</strong> Si tomás 1 L de mate (500 mg), ya pasaste el límite solo con el mate. Pasá a <strong>½ litro de mate (~250 mg) + máximo 1 café (80 mg)</strong>, o usá yerba suave/lavada.</li>
+            <li><strong class="text-[var(--foreground)]">Corte estricto a las 14:00–15:00 hs:</strong> La vida media de la cafeína es 5–7 horas; un café a las 16–18 hs todavía ocupa receptores de adenosina a medianoche y recorta sueño profundo (donde ocurre el pico de testosterona).</li>
+            <li><strong class="text-[var(--foreground)]">Sueño 7.5–8 h consistentes:</strong> Venís muy bien en horas (~7.5 h promedio en Big Boss), ahora el objetivo es <strong>calidad</strong> (oscuridad total, habitación fresca, sin cafeína tarde, evaluar si roncás/apnea).</li>
+            <li><strong class="text-[var(--foreground)]">Alcohol — regla de daño mínimo:</strong> Evitá superar 2–3 copas/latas en una misma noche. Si hay cena social, hidratate bien y no la pegues al día de entrenamiento pesado.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-semibold">Nutrición pro-esteroidogénesis</h3>
+          <ul class="space-y-2 text-[var(--muted-foreground)] list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">Grasas saludables (30–35% kcal, ~85–95 g/día):</strong> La testosterona se sintetiza a partir del colesterol y grasas monoinsaturadas/saturadas limpias: <strong>3–4 huevos enteros/día, aceite de oliva extra virgen, palta, aceitunas, carne vacuna magra/semigrasa</strong>.</li>
+            <li><strong class="text-[var(--foreground)]">Bajá proteína de 195 g → 165–175 g:</strong> A 1.85 g/kg protegés el 100% de tu masa muscular (incluso sobra según la evidencia) y sacás el freno hormonal de dietas &gt;35% proteína + bajás la urea (0.42–0.50).</li>
+            <li><strong class="text-[var(--foreground)]">No saltees el desayuno ni metas 1.500 kcal a las 21 hs:</strong> Comer 3–4 comidas regulares estabiliza el ritmo circadiano del cortisol y la tiroides.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-semibold">Suplementación con evidencia (sin tirar plata)</h3>
+          <ul class="space-y-2 text-[var(--muted-foreground)] list-disc pl-4">
+            <li><strong class="text-[var(--success)]">Mantener:</strong> Creatina monohidrato (5 g/día — excelente para fuerza y cerebro; tu creatinina 1.14 es normal para tu masa muscular).</li>
+            <li><strong class="text-[var(--success)]">Optimizar:</strong> <strong>Vitamina D3 + K2</strong> tomada con comida grasa (verificá la marca y constancia porque 10.000 UI deberían haberla subido mucho más de 34.9).</li>
+            <li><strong class="text-[var(--success)]">Sumar (opcional):</strong> <strong>Magnesio bisglicinato</strong> (300–400 mg a la noche — tu sérico dio 1.98, mejora sueño profundo y testosterona libre). <strong>Zinc</strong> (15–30 mg/día con cena, solo si sale bajo o en ciclos cortos).</li>
+            <li><strong class="text-[var(--error)]">Frenar:</strong> <strong>Selenio en cápsulas</strong> (ya está en 12.7 ug/dL — listo!). Tampoco gastes en "testo boosters" herbales dudosos (tribulus, maca, etc.).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HOJA DE RUTA 12 SEMANAS + SEGUNDA OPINION -->
+    <section id="tab-ruta" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-sm">Fase 1 · Semanas 1–2</span>
+            <span class="px-2 py-0.5 rounded-full pill-err">Reset + Diagnóstico</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+            <li>Sacar turno con <strong>nuevo endocrinólogo</strong> (llevando el guion de abajo + tu Panel de Salud).</li>
+            <li>Pedir orden de: <strong>Anti-TPO, Anti-TG, T3 Libre, T3 Reversa, SHBG, Ferritina, Zinc, Cortisol 8 AM, GGT</strong>.</li>
+            <li>Subir carbos en Big Boss gradualmente: de 30–50 g → <strong>140–170 g/día</strong> (papa, batata, arroz, frutas).</li>
+            <li>Ajustar proteína a <strong>165–175 g</strong> y grasas limpias a <strong>85–95 g</strong> (~2.300 kcal).</li>
+            <li>Separar levotiroxina <strong>60 min reales</strong> del café y cortar cafeína a las <strong>14:30 hs</strong> (≤350 mg/día).</li>
+            <li>Pausar suplemento de selenio.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-sm">Fase 2 · Semanas 3–8</span>
+            <span class="px-2 py-0.5 rounded-full pill-warn">Estabilización</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+            <li>Sostener el nuevo reparto de macros en Big Boss. <em>Nota: la primera semana con carbos subirás 1–1.5 kg de agua/glucógeno muscular — NO es grasa, es energía en el músculo.</em></li>
+            <li>Evaluar energía diaria, temperatura corporal, libido, recuperación de fuerza post-meñique y calidad de sueño.</li>
+            <li>En el gym: mantener v3.1 (6 ejercicios, RIR 1–2) + 20 min caminata post-pesas.</li>
+            <li>Con los resultados de Fase 1, definir con el nuevo endocrinólogo si corresponde ajustar levotiroxina (objetivo TSH 1.0–2.0) o corregir ferritina/zinc.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-sm">Fase 3 · Semanas 9–12</span>
+            <span class="px-2 py-0.5 rounded-full pill-ok">Control Objetivo</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+            <li>Repetir laboratorio completo a las <strong>07:30–08:30 hs, en ayunas, habiendo dormido bien y ANTES de tomar la levotiroxina</strong>:</li>
+            <li><strong>TSH, T4 Libre, T3 Libre, T3 Total</strong> (ver si T3 salió del piso y subió con los carbos/dosis).</li>
+            <li><strong>Testosterona Total, Testosterona Libre, SHBG</strong> (ver respuesta del eje).</li>
+            <li><strong>Perfil lipídico (LDL/HDL/TG)</strong> + <strong>Vitamina D</strong> (confirmar que subió hacia 50–60) + <strong>Ferritina</strong>.</li>
+            <li>Subir el PDF a tu carpeta de Drive <em>ESTUDIOS NICO</em> y actualizamos el panel para medir el impacto real.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Script for Second Opinion Doctor -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold">Guion para la segunda opinión con un nuevo endocrinólogo</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Llevá esto claro para que no te despachen con un "está dentro de los valores de referencia".</p>
+          </div>
+          <span class="text-xs px-2 py-0.5 rounded-full pill-info">Preguntas clave</span>
+        </div>
+        <div id="doctor-questions" class="space-y-2 text-xs"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      { q: "1. «Mi ecografía de septiembre 2026 muestra por primera vez parénquima heterogéneo, perfusión disminuida y adenopatías sugestivas de Hashimoto. Nunca me pidieron Anti-TPO ni Anti-TG. ¿Podemos pedirlos para confirmar autoinmunidad?»" },
+      { q: "2. «Tomo levotiroxina pero mi TSH matutina sigue en 3.06–3.17, mi T4L bajó a 1.31 y mi T3 Total cayó a 73.4 (por debajo de 80) aun con Selenio óptimo (12.7). ¿Podemos medir T3 Libre, T3 Reversa y Ferritina para ver si es un problema de dosis o de conversión periférica?»" },
+      { q: "3. «Mi LDL subió de 125 a 146 justo cuando cayó la T3, y mi gasto calórico real parece más bajo de lo esperado para mi peso y entrenamiento. ¿Valdría la pena ajustar la levotiroxina buscando una TSH cercana a 1.0–2.0?»" },
+      { q: "4. «Tengo Testosterona Total en 3.57 ng/mL y Libre en 68.2 pg/mL (al borde del mínimo de 62) a los 39 años, con LH 5.0, FSH 3.8, Prolactina 7.9 y Estradiol 23 normales. ¿Podemos sumar SHBG directa, Cortisol matutino y Zinc, y evaluar si conviene una eco Doppler testicular para descartar varicocele?»" }
+    ];
+
+    const qBox = document.getElementById("doctor-questions");
+    qBox.innerHTML = QUESTIONS.map((item, idx) => `
+      <label class="flex items-start gap-2.5 p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">
+        <input type="checkbox" class="mt-0.5 accent-[var(--primary)] cursor-pointer" />
+        <span class="text-[var(--foreground)] leading-relaxed">${item.q}</span>
+      </label>
+    `).join("");
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.dataset.active = (b.dataset.tab === target ? "true" : "false"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + target));
+      });
+    });
+  </script>
+</body>
+</html>

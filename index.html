@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Salud &amp; Entrenamiento — Nicolás Zurschmitten</title>
+  <meta name="theme-color" content="#0b0f0c" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f0c;
+      --card: #121814;
+      --card2: #172019;
+      --border: #263529;
+      --fg: #e7ede5;
+      --muted: #93a594;
+      --primary: #7be06c;
+      --primary-fg: #0b0f0c;
+      --warn: #e5a93c;
+      --err: #e56b55;
+      --info: #5ea3e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(110% 60% at 50% -10%, #152317 0%, var(--bg) 65%);
+      color: var(--fg);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 18px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card2); color: var(--primary);
+    }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; margin-bottom: 26px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .kpi .val { font-size: 24px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+    .kpi .det { font-size: 12px; color: var(--muted); }
+    .err { color: var(--err); }
+    .warn { color: var(--warn); }
+    .ok { color: var(--primary); }
+    .info { color: var(--info); }
+
+    .cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin-bottom: 28px;
+    }
+    .card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; text-decoration: none; color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .card h2 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .card .cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 14px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      background: var(--primary); color: var(--primary-fg);
+    }
+    .card.sec .cta { background: var(--card2); color: var(--fg); border: 1px solid var(--border); }
+    .card.sec:hover .cta { border-color: var(--primary); color: var(--primary); }
+
+    .syncbox {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px; font-size: 13px; color: var(--muted);
+    }
+    .syncbox strong { color: var(--fg); }
+    code {
+      background: var(--card2); padding: 2px 6px; border-radius: 5px;
+      font-family: Consolas, monospace; font-size: 12px; color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Hub de Salud y Entrenamiento</h1>
+        <p class="sub">Nicolás Fernando Zurschmitten · 39 años · Historial 2018–2026 + Big Boss v3.2</p>
+      </div>
+      <span class="badge">Protocolo Pro-T3 &amp; Testosterona</span>
+    </header>
+
+    <section class="kpis" aria-label="Indicadores clave">
+      <div class="kpi">
+        <div class="lbl">T3 Total (Sep 26)</div>
+        <div class="val err">73.4 <small style="font-size:13px;font-weight:400">ng/dL</small></div>
+        <div class="det">Ref: 80–200 · Prioridad #1</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Testosterona (Sep 26)</div>
+        <div class="val warn">3.57 <small style="font-size:13px;font-weight:400">ng/mL</small></div>
+        <div class="det">Libre 68.2 · LH 5.0 · E2 23</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Tiroides / Eco</div>
+        <div class="val warn">3.06 <small style="font-size:13px;font-weight:400">TSH</small></div>
+        <div class="det">Eco Sep 26: sugestivo Hashimoto</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Metas Big Boss v3.2</div>
+        <div class="val ok">170P · 150–185C</div>
+        <div class="det">~2.300 kcal · Salida de keto</div>
+      </div>
+    </section>
+
+    <section class="cards">
+      <a class="card" href="big-boss.html">
+        <div>
+          <h2>Big Boss v3.2 + Arco Largo</h2>
+          <p>Tu app diaria de gimnasio, alimentación, sueño, peso, agua y cafeína. Actualizada con las nuevas metas pro-T3 y pro-Testosterona (170 g proteína · 185 g carbos entreno / 150 g descanso · 2.300 kcal).</p>
+        </div>
+        <span class="cta">Abrir Big Boss →</span>
+      </a>
+
+      <a class="card sec" href="panel_salud.html">
+        <div>
+          <h2>Panel de Salud (2018–2026)</h2>
+          <p>Tablero interactivo con tus 8 laboratorios, curvas históricas (TSH, T3, T4L, Testosterona, Lípidos, Glucemia), comparativa de tus 4 ecografías tiroideas y tabla completa filtrable.</p>
+        </div>
+        <span class="cta">Abrir Panel de Salud →</span>
+      </a>
+
+      <a class="card sec" href="guia_accion.html">
+        <div>
+          <h2>Guía de Acción (12 semanas)</h2>
+          <p>Protocolo paso a paso para mitigar Hashimoto, reactivar la conversión T4→T3, levantar tu testosterona y llevar las preguntas exactas a una segunda opinión endocrinológica.</p>
+        </div>
+        <span class="cta">Abrir Guía de Acción →</span>
+      </a>
+    </section>
+
+    <section class="syncbox">
+      <strong>Sincronización con Google Drive:</strong> Tus estudios originales (PDFs e imágenes) viven en la carpeta de Drive <code>ESTUDIOS NICO</code> y se mantienen fuera de Git por privacidad (<code>.gitignore</code>). Cuando subas un estudio nuevo a Drive, ejecutá <code>.\sync_drive.ps1</code> para descargarlo a <code>estudios/</code> y actualizar <code>datos_salud.json</code>.
+    </section>
+  </div>
+</body>
+</html>

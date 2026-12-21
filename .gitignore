@@ -1,0 +1,13 @@
+# Estudios originales descargados de Google Drive (PDFs, fotos médicas y DNI)
+# Se sincronizan localmente vía sync_drive.ps1 y NO se suben a GitHub por privacidad.
+estudios/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+
+# Archivos temporales y del sistema
+.DS_Store
+Thumbs.db
+*.log
+.env
