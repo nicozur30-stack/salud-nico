@@ -991,11 +991,80 @@ function merge(a,b){
 }
 var BC_SYNC = null;
 try{ if(typeof BroadcastChannel !== "undefined") BC_SYNC = new BroadcastChannel("bigboss_sync"); }catch(e){}
+var CLOUD_TIMER = null, CLOUD_BUSY = false;
+function cloudPush(immediate, then){
+  if(location.protocol === "file:"){ if(then) then(false); return; }
+  if(!immediate){
+    clearTimeout(CLOUD_TIMER);
+    CLOUD_TIMER = setTimeout(function(){ cloudPush(true); }, 1500);
+    return;
+  }
+  if(CLOUD_BUSY){ if(then) then(false); return; }
+  CLOUD_BUSY = true;
+  var snap = JSON.parse(JSON.stringify(DB));
+  fetch("/api/sync", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ db: snap })
+  }).then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(res){
+      CLOUD_BUSY = false;
+      if(!res || !res.ok){ if(then) then(false); return; }
+      if(res.stale && res.db){
+        DB = merge(DB, sane(res.db));
+        DB.updatedAt = Date.now();
+        var merged = JSON.stringify(DB);
+        if(LS_OK){ try{ localStorage.setItem(LS_KEY, merged); }catch(e){} }
+        render();
+        fetch("/api/sync", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ db: DB, force: true })
+        }).then(function(){
+          DB.syncedAt = DB.updatedAt;
+          if(LS_OK){ try{ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }catch(e){} }
+          render();
+          if(then) then(true);
+        }, function(){ if(then) then(false); });
+        return;
+      }
+      DB.syncedAt = res.syncedAt || Date.now();
+      if(DB.syncedAt < (DB.updatedAt || 0)) DB.syncedAt = DB.updatedAt;
+      if(LS_OK){ try{ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }catch(e){} }
+      render();
+      if(then) then(true);
+    }, function(){
+      CLOUD_BUSY = false;
+      if(then) then(false);
+    });
+}
+function cloudPull(){
+  if(location.protocol === "file:") return;
+  fetch("/api/sync", { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(res){
+      if(!res || !res.ok) return;
+      if(res.db && res.db.sessions){
+        var before = JSON.stringify(DB);
+        DB = merge(DB, sane(res.db));
+        if(LS_OK){ try{ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }catch(e){} }
+        if(JSON.stringify(DB) !== before){
+          syncModoRutina();
+          render();
+          cxDot();
+        }
+        if((DB.updatedAt || 0) > (res.db.updatedAt || 0)) cloudPush(true);
+      } else if(DB && DB.sessions){
+        cloudPush(true);
+      }
+    }, function(){});
+}
 function save(){
   DB.updatedAt = Date.now();
   var raw = JSON.stringify(DB);
   if(LS_OK){ try{ localStorage.setItem(LS_KEY, raw); }catch(e){} }
   if(BC_SYNC){ try{ BC_SYNC.postMessage(raw); }catch(e){} }
+  cloudPush(false);
 }
 function pending(){ return (DB.updatedAt||0) > (DB.syncedAt||0); }
 
@@ -2342,11 +2411,14 @@ function localSyncDone(snap, then){
   var raw = JSON.stringify(snap);
   if(LS_OK){ try{ localStorage.setItem(LS_KEY, raw); }catch(e){} }
   if(BC_SYNC){ try{ BC_SYNC.postMessage(raw); }catch(e){} }
-  DB = snap; BUSY = false; SFX.ok(); render();
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    try{ navigator.clipboard.writeText(raw).catch(function(){}); }catch(e){}
-  }
-  if(then) then();
+  DB = snap;
+  cloudPush(true, function(){
+    BUSY = false; SFX.ok(); render();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(JSON.stringify(DB)).catch(function(){}); }catch(e){}
+    }
+    if(then) then();
+  });
 }
 
 /* ===== vistas ===== */
@@ -3923,16 +3995,37 @@ function cxSend(){
   var now = Date.now(), ans = null;
   try{ ans = bossAnswer(q); }catch(e){ ans = null; }
   if(!DB.codec) DB.codec = [];
-  DB.codec.push({
+  var entry = {
     id: "c" + now + "-" + Math.floor(Math.random()*1000000),
     t: now, q: q, a: ans, at: ans ? now : 0, pend: !ans,
     ctx: cxCtx()
-  });
+  };
+  DB.codec.push(entry);
   DB.codecSeen = Date.now();
   save();
   CX.amp.op = 0.55; SFX.nav();
   cxLog();
-  if(ans) setTimeout(function(){ CX.amp.boss = 0.6; SFX.recv(); }, 320);
+  if(ans){
+    setTimeout(function(){ CX.amp.boss = 0.6; SFX.recv(); }, 320);
+  } else if(location.protocol !== "file:") {
+    fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: q, db: DB, today: today() })
+    }).then(function(r){ return r.json(); })
+      .then(function(res){
+        if(res && res.ok && res.reply){
+          entry.a = res.reply;
+          entry.at = Date.now();
+          entry.pend = false;
+          DB.codecSeen = Date.now();
+          save();
+          CX.amp.boss = 0.65; SFX.recv();
+          cxLog();
+          cxDot();
+        }
+      }, function(){});
+  }
   cxDot();
 }
 document.addEventListener("click", function(ev){
@@ -4375,4 +4468,5 @@ render();
 cxBuild();
 cxDot();
 audioOpen();
+cloudPull();
 </script></body></html>
