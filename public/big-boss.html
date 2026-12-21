@@ -3461,8 +3461,34 @@ function mArmarHTML(dd){
   }
   return out + pickHTML();
 }
+var TOP10_CARBS = [
+  {id:"lentejas",  ig:"IG ~30", por:"150 g cocidas", porq:"Fibra + hierro (ayuda a ferritina y T3) + 9 g prot/100 g"},
+  {id:"garbanzos", ig:"IG ~28", por:"150 g cocidos", porq:"Fibra soluble que baja LDL y da saciedad larga"},
+  {id:"porotos",   ig:"IG ~30", por:"150 g cocidos", porq:"Altísima saciedad + magnesio + proteína vegetal"},
+  {id:"avena",     ig:"IG ~55", por:"50–60 g seca",  porq:"Beta-glucanos: el mejor carbo para bajar LDL (146)"},
+  {id:"batata",    ig:"IG ~50", por:"200 g horno/herv", porq:"Energía limpia pro-T3, potasio y muy buena digestión"},
+  {id:"papa",      ig:"IG ~50*", por:"200 g hervida", porq:"#1 en saciedad. *Enfriada en heladera forma almidón resistente"},
+  {id:"quinoa",    ig:"IG ~53", por:"150 g cocida",  porq:"Carbo lento completo, rica en magnesio y zinc"},
+  {id:"arrozint",  ig:"IG ~50", por:"150 g cocido",  porq:"Aporte estable de glucosa para desyodasa D1 (T4→T3)"},
+  {id:"manzana",   ig:"IG ~36", por:"1 mediana",     porq:"Pectina soluble (baja LDL) y muy pocas calorías"},
+  {id:"arandano",  ig:"IG ~40", por:"100 g",         porq:"Polifenoles antiinflamatorios (ideales en Hashimoto)"}
+];
+function top10CarbsHTML(){
+  return "<details class=\"hud panel\" style=\"margin:0 0 14px\"><summary><span class=\"lbl\" style=\"color:var(--codec)\">Top 10 carbos lentos · tocar para sumar</span><span class=\"streak\">pro-T3 · ↓LDL</span></summary>"
+    + "<div class=\"body\" style=\"padding-top:8px\">"
+    + "<p class=\"rhint\" style=\"margin-bottom:8px\">Priorizalos en desayuno, almuerzo, cena y días de descanso. <b>Excepción:</b> antes de entrenar (60 min) la <b>banana</b> sigue siendo ideal porque se digiere rápido.</p>"
+    + "<div class=\"rrows\">" + TOP10_CARBS.map(function(c, ix){
+        var f = tf(c.id), v = f ? f.v[f.def] : null;
+        if(!f || !v) return "";
+        return "<button class=\"rrow\" data-m=\"add\" data-v=\"" + c.id + "\">"
+          + "<span class=\"n\"><b>" + (ix + 1) + ".</b> " + esc(f.n) + " <span class=\"kpp bien\">" + c.ig + "</span></span>"
+          + "<span class=\"g\">" + nfmt(r1(v.c)) + " C</span>"
+          + "<span class=\"c\">Porción: " + esc(c.por) + " · " + esc(c.porq) + "</span></button>";
+      }).join("") + "</div></div></details>";
+}
 function pickHTML(){
-  return "<div class=\"pick\"><span class=\"lbl\">Agregar de la tabla</span>"
+  return top10CarbsHTML()
+    + "<div class=\"pick\"><span class=\"lbl\">Agregar de la tabla</span>"
     + "<div class=\"gchips\">" + GRUPOS.map(function(g){
         return "<button class=\"gchip" + (MV.gr === g[0] ? " on" : "") + "\" data-m=\"grupo\" data-v=\"" + g[0] + "\">" + g[1] + "</button>";
       }).join("") + "</div>"
