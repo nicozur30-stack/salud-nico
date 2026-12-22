@@ -186,6 +186,108 @@
         </div>
       </div>
 
+      <!-- Comparativa Abr vs Sep 2026 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm sm:text-base font-semibold">Movimiento sincronizado Abr → Sep 2026</h2>
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full pill-info">Mismo laboratorio (Alkemy) · 5,5 meses</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Varios marcadores del eje tiroideo, lipídico y glucémico se desplazaron en bloque entre abril y septiembre. Se muestran datos crudos y factores confundidores para evaluación clínica abierta.
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Biomarcador</th>
+                <th class="py-2 px-2 font-medium tabular-nums">04/04/2026 <span class="font-normal">(10:52 hs)</span></th>
+                <th class="py-2 px-2 font-medium tabular-nums">23/09/2026 <span class="font-normal">(07:51 hs)</span></th>
+                <th class="py-2 px-2 font-medium">Cambio</th>
+                <th class="py-2 pl-2 font-medium">Observación objetiva</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr>
+                <td class="py-2 pr-3 font-medium">TSH</td>
+                <td class="py-2 px-2 tabular-nums">1.61 uU/mL</td>
+                <td class="py-2 px-2 tabular-nums font-semibold">3.06 uU/mL</td>
+                <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded pill-warn font-medium">+90% ↑</span></td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">Parte atribuible al horario (ritmo circadiano ~20–40%), pero acompañado de baja en T4L y T3.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">T4 Libre</td>
+                <td class="py-2 px-2 tabular-nums">1.63 ng/dL</td>
+                <td class="py-2 px-2 tabular-nums font-semibold">1.31 ng/dL</td>
+                <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded pill-warn font-medium">−20% ↓</span></td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">Casi sin variación circadiana; sugiere menor T4 circulante real respecto a abril.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">T3 Total</td>
+                <td class="py-2 px-2 tabular-nums">86.5 ng/dL</td>
+                <td class="py-2 px-2 tabular-nums font-semibold text-[var(--error)]">73.4 ng/dL</td>
+                <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded pill-err font-medium">−15% ↓</span></td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">Cayó debajo del mínimo (80) aun con Selenio subiendo de 7.6 → 12.7 ug/dL.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">LDL / Col. Total</td>
+                <td class="py-2 px-2 tabular-nums">126 / 199 mg/dL</td>
+                <td class="py-2 px-2 tabular-nums font-semibold">146 / 224 mg/dL</td>
+                <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded pill-warn font-medium">+16% ↑</span></td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">Subió en paralelo a la baja de T3 (regula receptores LDL) y a dieta keto rica en grasas saturadas.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">Triglicéridos</td>
+                <td class="py-2 px-2 tabular-nums">65 mg/dL</td>
+                <td class="py-2 px-2 tabular-nums font-semibold">74 mg/dL</td>
+                <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded pill-ok font-medium">+14% ↑ leve</span></td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">Alza mínima (+9 mg/dL); sigue en rango óptimo (&lt;100, TG/HDL 1.21).</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">Glucemia ayunas</td>
+                <td class="py-2 px-2 tabular-nums">0.93 g/L</td>
+                <td class="py-2 px-2 tabular-nums font-semibold">1.12 g/L</td>
+                <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded pill-warn font-medium">+20% ↑</span></td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">Contrasta con HbA1c 5.3% y glucemia 2hs post-desayuno con facturas en <strong>0.82 g/L</strong> (21/10): patrón de efecto alba / ayunas en keto.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">Testosterona Total</td>
+                <td class="py-2 px-2 tabular-nums">3.33 ng/mL</td>
+                <td class="py-2 px-2 tabular-nums font-semibold">3.57 ng/mL</td>
+                <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded pill-warn font-medium">+7% ≈ estable</span></td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">Al haberse extraído antes en Sep (07:51 vs 10:52 hs), no representa mejora real. Libre: 68.2 pg/mL (borde inferior).</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">Eco Tiroides</td>
+                <td class="py-2 px-2 text-[var(--muted-foreground)]">Homogénea (2020–22)</td>
+                <td class="py-2 px-2 font-semibold">Heterogénea (14/09)</td>
+                <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded pill-err font-medium">Hallazgo nuevo</span></td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">Perfusión levemente disminuida + adenopatías peritiroideas ("sugestivo de Hashimoto").</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">Lectura A · Menor disponibilidad tiroidea / reserva</div>
+            <p class="text-[var(--muted-foreground)]">
+              El desplazamiento simultáneo de <strong>TSH ↑ + T4L ↓ + T3 ↓ + LDL ↑</strong> junto a los <strong>cambios ecográficos nuevos</strong> (14/09) es coherente con menor producción tiroidea endógena o dosis de levotiroxina que quedó corta. La caída de T4L (poco dependiente del horario) refuerza que no es solo un artefacto de la hora de extracción.
+            </p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">Lectura B · Factores confundidores del período (May–Sep)</div>
+            <p class="text-[var(--muted-foreground)]">
+              Dos variables cambiaron entre ambos análisis: (1) <strong>Horario distinto</strong> (10:52 vs 07:51 hs, que eleva TSH matutina), y (2) <strong>dieta keto estricta (25–50 g carbos) + entrenamiento de fuerza 4x/sem</strong> desde mayo, que por sí solos pueden reducir conversión T4→T3, subir LDL y elevar glucemia en ayunas con postprandial excelente (0.82).
+            </p>
+          </div>
+        </div>
+      </div>
+
       <!-- System Cards with Range Gauges -->
       <div id="system-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
