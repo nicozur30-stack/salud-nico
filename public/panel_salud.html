@@ -131,6 +131,9 @@
       <button class="tab-btn px-3.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors" data-tab="tabla" data-active="false">
         5. Tabla Completa
       </button>
+      <button class="tab-btn px-3.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors" data-tab="plan-medico" data-active="false">
+        6. Plan Médico Sugerido
+      </button>
     </nav>
 
     <!-- TAB 1: ESTADO ACTUAL -->
@@ -489,6 +492,145 @@
             </thead>
             <tbody id="table-body" class="divide-y divide-[var(--card-border)]"></tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PLAN MEDICO SUGERIDO -->
+    <section id="tab-plan-medico" class="tab-panel hidden space-y-5">
+      <!-- Intro Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wide px-2 py-0.5 rounded pill-info">Hoja de Ruta Clínica</span>
+            <h2 class="text-base font-semibold">Plan de Acción Sugerido — Abordaje Médico</h2>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)]">Orientado a consulta con médico clínico / endocrinólogo</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          Secuencia diagnóstica y puntos de decisión sugeridos para ordenar la consulta médica sin sesgar la conducta terapéutica: primero completar marcadores faltantes en condiciones estandarizadas, luego definir con datos objetivos si corresponde ajustar medicación o ampliar estudios.
+        </p>
+      </div>
+
+      <!-- Paso 1: Orden de Laboratorio Sugerida -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+          <div>
+            <h3 class="text-sm font-semibold">Paso 1 · Completar laboratorio diagnóstico faltante</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Condición clave: extracción estandarizada entre <strong>07:30 y 08:30 hs</strong>, en ayunas, idealmente en el mismo laboratorio (Alkemy) para eliminar sesgo horario.</p>
+          </div>
+          <span class="text-xs px-2 py-0.5 rounded-full pill-err shrink-0">Prioridad Inmediata</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">A. Eje tiroideo y autoinmunidad</div>
+            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+              <li><strong>TSH + T4 Libre + T3 Libre (FT3):</strong> hasta ahora solo se midió T3 Total; T3 Libre confirma la fracción biológicamente activa.</li>
+              <li><strong>Anti-TPO (ATPO) y Anti-Tiroglobulina (ATG):</strong> nunca medidos; confirman o descartan tiroiditis de Hashimoto sugerida por eco Sep 2026.</li>
+              <li><strong>T3 Reversa (rT3)</strong> <em>(opcional según criterio)</em>: útil si T3L sigue baja con T4L normal.</li>
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">B. Eje androgénico y cortisol</div>
+            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+              <li><strong>Testosterona Total + SHBG:</strong> SHBG nunca fue dosada y permite calcular Testosterona Libre real.</li>
+              <li><strong>Cortisol matutino (08:00 hs):</strong> evalúa si el pico de cortisol explica la glucemia ayunas alta (1.12) con HbA1c 5.3% y postprandial 0.82.</li>
+              <li><em>Ya resueltos (Oct 2026):</em> LH (5.0), FSH (3.8), Estradiol (23) y Prolactina (7.9) normales.</li>
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">C. Cofactores e inflamación de bajo grado</div>
+            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+              <li><strong>Ferritina + Hierro sérico / Sat. transferrina:</strong> nunca medidos; la enzima TPO y la conversión T4→T3 dependen de depósitos de hierro.</li>
+              <li><strong>Zinc sérico:</strong> cofactor directo de testosterona y desyodasas.</li>
+              <li><strong>25-OH Vitamina D (control):</strong> basal era 34.9 ng/mL antes de suplementar desde ~20/09/2026; chequear para evitar exceso y definir mantenimiento.</li>
+              <li><strong>PCR ultrasensible (hs-CRP):</strong> la ERS normal (3 mm/h) descarta inflamación aguda, pero no evalúa inflamación crónica de bajo grado.</li>
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">D. Descarte asociado (si da autoinmunidad positiva)</div>
+            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+              <li><strong>Anti-transglutaminasa IgA + IgA total:</strong> cribado de enfermedad celíaca (3–5× más frecuente en tiroiditis autoinmune; debe hacerse consumiendo gluten normalmente).</li>
+              <li><strong>Perfil lipídico de control (LDL / Col. Total / TG / HDL):</strong> para ver si el LDL (146 mg/dL) desciende al normalizar el eje tiroideo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 2: Puntos de Decision Clinica -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+          <div>
+            <h3 class="text-sm font-semibold">Paso 2 · Puntos de decisión terapéutica a evaluar con el médico</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Árbol de decisiones clínicas según resultados del Paso 1 (sin modificar medicación por cuenta propia).</p>
+          </div>
+          <span class="text-xs px-2 py-0.5 rounded-full pill-warn shrink-0">Criterio Médico</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">1. Evaluación de dosis de Levotiroxina (T4)</div>
+            <p class="text-[var(--muted-foreground)]">
+              Definir si corresponde <strong>ajustar la dosis actual de T4</strong> (apuntando a TSH más cercana a ~1.0–2.0 uU/mL y mejoría de T4L/T3L y LDL) o repetir primero el perfil en horario estandarizado. Revisar técnica de toma y absorción (ayuno estricto, separación de café, calcio, hierro o protectores gástricos).
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">2. Si T3 Libre sigue baja tras optimizar T4</div>
+            <p class="text-[var(--muted-foreground)]">
+              Corregir primero déficits detectados (ferritina, zinc, vitamina D, cortisol). Si aun con TSH y T4L óptimas persisten T3L baja y síntomas, evaluar interconsulta con <strong>endocrinología</strong> (p. ej., coadyuvantes con evidencia en tiroiditis como myo-inositol, o valoración especializada del eje).
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">3. Si Testosterona persiste subóptima tras corregir tiroides</div>
+            <p class="text-[var(--muted-foreground)]">
+              Con LH/FSH normales, considerar <strong>ecografía Doppler testicular</strong> para descartar varicocele subclínico (causa reversible frecuente) y evaluar calidad de sueño/descarte de apneas antes de plantear cualquier intervención hormonal.
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">4. Revisión de seguridad en suplementación actual</div>
+            <p class="text-[var(--muted-foreground)]">
+              Confirmar pausa de <strong>selenio</strong> en dosis altas (ya alcanzó <strong>12.7 ug/dL</strong>, rango óptimo 7–15), evitar suplementos con <strong>exceso de yodo</strong> (gatillo documentado de tiroiditis) y ajustar dosis de <strong>Vitamina D</strong> según laboratorio de control.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 3: Seguimiento + Preguntas para la consulta -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-semibold border-b border-[var(--card-border)] pb-2">Paso 3 · Cronograma de seguimiento sugerido</h3>
+          <div class="space-y-2.5 text-xs leading-relaxed">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--primary)]">A las 6–8 semanas (si se ajusta dosis de T4)</div>
+              <p class="text-[var(--muted-foreground)] mt-0.5">Repetir <strong>TSH + T4 Libre + T3 Libre + LDL</strong> en mismo horario (07:30–08:00 hs) para confirmar respuesta bioquímica y lipídica.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--primary)]">A los 3–4 meses</div>
+              <p class="text-[var(--muted-foreground)] mt-0.5">Reevaluar <strong>Testosterona Total + SHBG / Libre</strong> una vez estabilizado el eje tiroideo para ver cuánto recupera de forma secundaria.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--primary)]">A los 6–12 meses</div>
+              <p class="text-[var(--muted-foreground)] mt-0.5">Repetir <strong>ecografía tiroidea</strong> (idealmente mismo equipo/operador) para controlar estabilidad del parénquima, quistes coloides (5–7.8 mm) y adenopatías reactivas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-semibold border-b border-[var(--card-border)] pb-2">Preguntas concretas para llevar a la consulta</h3>
+          <ol class="list-decimal pl-4 space-y-2 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <li><strong class="text-[var(--foreground)]">Sobre el patrón Abr → Sep:</strong> "¿Considerás que la baja simultánea de T4L (1.63→1.31) y T3 (86.5→73.4) junto a TSH 3.06, LDL 146 y la eco nueva justifica revisar la dosis de levotiroxina o preferís repetir primero con anticuerpos y T3 Libre?"</li>
+            <li><strong class="text-[var(--foreground)]">Sobre autoinmunidad:</strong> "¿Podemos pedir Anti-TPO y Anti-TG para confirmar si los hallazgos ecográficos corresponden efectivamente a Hashimoto?"</li>
+            <li><strong class="text-[var(--foreground)]">Sobre cofactores:</strong> "¿Te parece útil sumar Ferritina, Zinc, SHBG, Cortisol matutino y un control de Vitamina D en la misma orden?"</li>
+            <li><strong class="text-[var(--foreground)]">Sobre absorción de T4:</strong> "¿Hay algo en el horario o forma de toma actual de mi levotiroxina que pueda estar reduciendo su absorción?"</li>
+            <li><strong class="text-[var(--foreground)]">Sobre testosterona:</strong> "Si al optimizar la tiroides la testosterona sigue en el piso (3.57 / Libre 68.2) con LH normal, ¿qué paso diagnóstico recomendás (ej. Doppler testicular)?"</li>
+          </ol>
         </div>
       </div>
     </section>
