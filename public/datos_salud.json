@@ -4,7 +4,7 @@
     "edad_actual": 39,
     "sexo": "M",
     "carpeta_drive_id": "1qau0JJAF9A66NSSGt7kn-P3_vVrn-xWb",
-    "ultima_actualizacion": "2026-12-21"
+    "ultima_actualizacion": "2026-12-23"
   },
   "laboratorios": [
     {
@@ -277,6 +277,48 @@
       "perfusion": "Ligeramente disminuida (Power-Angio)",
       "adenopatias": "Adenopatías en íntima relación con ambos polos tiroideos inferiores",
       "conclusion": "Hallazgo sugestivo de tiroiditis de Hashimoto"
+    }
+  ],
+  "consultas_y_ordenes": [
+    {
+      "fecha": "2026-12-23",
+      "medico": "Dr. Ignacio Jaime (Mat. 4507, Gessler)",
+      "obra_social": "Medifé",
+      "medicacion_prescripta": [
+        {
+          "producto": "T4 Montpellier (Levotiroxina sódica)",
+          "dosis": "150 mcg",
+          "presentacion": "50 comprimidos",
+          "diagnostico": "Hipotiroidismo"
+        },
+        {
+          "producto": "Flagyl (Metronidazol)",
+          "dosis": "500 mg",
+          "presentacion": "20 comprimidos",
+          "diagnostico": "Consignado en receta (AOp)",
+          "precaucion": "CERO alcohol durante todo el tratamiento y hasta 48-72 hs después de finalizarlo (riesgo de efecto disulfiram/antabuse)."
+        }
+      ],
+      "ordenes_laboratorio": [
+        "DHEA-S",
+        "Cortisol matinal",
+        "Cortisol vespertino",
+        "Serotonina plaquetaria"
+      ],
+      "motivos_consignados_orden": [
+        "Descarte insuficiencia suprarrenal",
+        "Estrés",
+        "Depresión"
+      ],
+      "pendientes_panel_completo": [
+        "Anti-TPO (ATPO)",
+        "Anti-Tiroglobulina (ATG)",
+        "T3 Libre (FT3)",
+        "SHBG directa",
+        "Ferritina + Ferremia + Sat. Transferrina",
+        "Zinc sérico",
+        "25-OH Vitamina D (control post-suplementación)"
+      ]
     }
   ]
 }
