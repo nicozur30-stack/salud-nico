@@ -287,7 +287,9 @@
       "medicacion_prescripta": [
         {
           "producto": "T4 Montpellier (Levotiroxina sódica)",
+          "dosis_anterior": "125 mcg",
           "dosis": "150 mcg",
+          "cambio": "Aumento (+25 mcg/día)",
           "presentacion": "50 comprimidos",
           "diagnostico": "Hipotiroidismo"
         },
