@@ -690,10 +690,34 @@ var VARI = {
     {k:"tobillera", b:"Polea · tobillera", n:"Curl martillo en polea con tobillera (unilateral)", paso:5, uni:1}]},
   "press de pecho sentado en maquina": { t:"Press de pecho plano", op:[
     {k:"maquina", b:"Máquina", n:"Press de pecho sentado en máquina"},
-    {k:"banco", b:"Banco plano", n:"Press plano en banco", paso:5}]},
+    {k:"banco", b:"Banco plano", n:"Press plano en banco", paso:5},
+    {k:"mancuernas", b:"Mancuernas", n:"Press plano con mancuernas", paso:2.5, min:8, max:12}]},
   "press inclinado en maquina": { t:"Press de pecho inclinado", op:[
     {k:"maquina", b:"Máquina", n:"Press inclinado en máquina"},
-    {k:"banco", b:"Banco inclinado", n:"Press inclinado en banco", paso:5}]}
+    {k:"banco", b:"Banco inclinado", n:"Press inclinado en banco", paso:5},
+    {k:"mancuernas", b:"Mancuernas", n:"Press inclinado con mancuernas", paso:2.5, min:8, max:12}]},
+  "jalon al pecho": { t:"Tracción vertical", q:"¿jalón o dominadas hoy?", cue:"Cada opción lleva su propia línea de progresión. En dominadas negativas o estrictas anotá 0 kg (o el lastre si sumás peso).", op:[
+    {k:"jalon", b:"Jalón", n:"Jalón al pecho"},
+    {k:"negativas", b:"Dom. negativas", n:"Dominadas negativas", paso:2.5, ser:3, min:3, max:5, bw:1},
+    {k:"dominadas", b:"Dominadas", n:"Dominadas estrictas", paso:2.5, ser:3, min:3, max:8, bw:1}]},
+  "press de hombros en maquina": { t:"Press de hombros", q:"¿máquina o peso libre hoy?", op:[
+    {k:"maquina", b:"Máquina", n:"Press de hombros en máquina"},
+    {k:"mancuernas", b:"Mancuernas", n:"Press de hombros con mancuernas", paso:2.5, min:8, max:12},
+    {k:"barra", b:"Militar barra", n:"Press militar con barra", paso:5, min:6, max:10}]},
+  "remo en polea sentado": { t:"Remo horizontal", q:"¿polea o mancuerna hoy?", op:[
+    {k:"polea", b:"Polea", n:"Remo en polea sentado"},
+    {k:"mancuerna", b:"Mancuerna 1 brazo", n:"Remo con mancuerna a 1 brazo (unilateral)", paso:2.5, min:8, max:12, uni:1}]},
+  "hack squat": { t:"Dominante de cuádriceps", q:"¿máquina o peso libre hoy?", op:[
+    {k:"hack", b:"Hack squat", n:"Hack squat"},
+    {k:"barra", b:"Sentadilla barra", n:"Sentadilla con barra", paso:5, min:6, max:10},
+    {k:"bulgara", b:"Búlgara", n:"Sentadilla búlgara con mancuernas (unilateral)", paso:2.5, min:8, max:12, uni:1}]},
+  "curl femoral de pie unilateral": { t:"Cadena posterior", q:"¿curl femoral o peso muerto rumano hoy?", op:[
+    {k:"curl", b:"Curl de pie", n:"Curl femoral de pie / unilateral"},
+    {k:"rdl_barra", b:"Rumano barra", n:"Peso muerto rumano con barra", paso:5, min:6, max:10, uni:0},
+    {k:"rdl_manc", b:"Rumano mancuernas", n:"Peso muerto rumano con mancuernas", paso:2.5, min:8, max:12, uni:0}]},
+  "aperturas en polea": { t:"Pecho (accesorio)", q:"¿aperturas en polea o flexiones hoy?", cue:"Cada opción lleva su propia línea. En flexiones anotá 0 kg (peso corporal).", op:[
+    {k:"polea", b:"Polea", n:"Aperturas en polea"},
+    {k:"flexiones", b:"Flexiones", n:"Flexiones estrictas", paso:2.5, min:6, max:15, bw:1}]}
 };
 function varOf(day,i){ return VARI[norm(rawDef(day,i)[0])] || null; }
 function varKey(day,i){ return "v|" + day + "|" + norm(rawDef(day,i)[0]); }
@@ -703,7 +727,8 @@ function varElegida(day,i){
   var vo = varOf(day,i); if(!vo) return null;
   var t = today(), s = (DB.sessions || {})[skey(t, day)], e = s && s.ex ? s.ex[i] : null, j;
   if(e && e.x && e.sets && e.sets.length){
-    for(j=0;j<vo.op.length;j++){ if(norm(vo.op[j].n) === norm(e.x)) return vo.op[j]; }
+    var enx = norm(e.x).replace(/ maquina (pesada|liviana)$/,"");
+    for(j=0;j<vo.op.length;j++){ if(norm(vo.op[j].n) === enx) return vo.op[j]; }
   }
   var v = String(((DB.maq || {})[varKey(day,i)]) || "").split("|");
   return v[1] === t ? varOpt(vo, v[0]) : null;
@@ -732,7 +757,15 @@ function exName(day,i){
    un retroceso que no existe. Lo marca Conde con un toque, el día que lo corrigen. */
 function tecDesde(name){ return ((DB.tec || {})[norm(name)]) || ""; }
 /* descanso por ejercicio: el press de hombros, la prioridad, descansa más; el resto no */
-var LARGO = { "press de hombros en maquina": "2 min" };
+var LARGO = {
+  "press de hombros en maquina": "2 min",
+  "press de hombros con mancuernas": "2 min",
+  "press militar con barra": "2 min",
+  "dominadas negativas": "2 min",
+  "dominadas estrictas": "2 min",
+  "sentadilla con barra": "2 min",
+  "peso muerto rumano con barra": "2 min"
+};
 /* descanso propio de un día: el mismo ejercicio puede descansar distinto otro día (v2.9) */
 var LARGO_DIA = { LUN: {
   "press de pecho sentado en maquina": "90 s",
@@ -768,7 +801,19 @@ var NOTA = {
   "reverse pec deck":"Pasó del martes al lunes (bloque C con jalón) para cerrar la sesión trabajando deltoide posterior y espalda alta sin fatigar el brazo.",
   "hack squat":"Manos libres por el meñique: cargá discos y destrabá seguros sólo con la mano derecha. La mano izquierda apoyala abierta en el pecho o muslo, sin cerrar el puño en el agarre.",
   "patada de gluteo en maquina unilateral":"Pecho y antebrazos apoyados en la almohadilla, mano izquierda abierta sin agarrar (la derecha puede sostener el manillar). Empujá con el talón hacia atrás y arriba en 1 s, apretá el glúteo 1 s arriba sin arquear la espalda baja, y volvé en 3 s. Izquierda primero; la derecha iguala sus repeticiones. Se anota el peso de la torre o máquina.",
-  "abduccion de cadera en polea unilateral":"Tobillera en la polea baja (abrochala con la mano derecha). De costado a la torre, la pierna con tobillera es la de afuera; sostenete de la torre con la mano DERECHA (o apoyá el antebrazo izquierdo sin cerrar la mano). Torso derecho, abrí la pierna hacia el costado en 1 s hasta unos 30-40 grados sin inclinarte, pausa 1 s y volvé en 3 s sin que las placas toquen. Izquierda primero; la derecha iguala. Se anota el peso de la torre: arrancá liviano."
+  "abduccion de cadera en polea unilateral":"Tobillera en la polea baja (abrochala con la mano derecha). De costado a la torre, la pierna con tobillera es la de afuera; sostenete de la torre con la mano DERECHA (o apoyá el antebrazo izquierdo sin cerrar la mano). Torso derecho, abrí la pierna hacia el costado en 1 s hasta unos 30-40 grados sin inclinarte, pausa 1 s y volvé en 3 s sin que las placas toquen. Izquierda primero; la derecha iguala. Se anota el peso de la torre: arrancá liviano.",
+  "dominadas negativas":"Subí con salto o cajón hasta pasar el mentón por arriba de la barra, sostené 1 s arriba y bajá lento y parejo en 4–5 s hasta extender los brazos. Descansá 2 min entre series. Se anota 0 kg (peso corporal); cuando salgan 3–4 × 5 limpias, arrancá cada serie intentando 1 dominada estricta.",
+  "dominadas estrictas":"Agarre prono o neutro, arrancando desde brazos extendidos sin balanceo hasta pasar el mentón por arriba de la barra. Descansá 2 min. Se anota 0 kg (o el lastre cuando sumes peso).",
+  "press de hombros con mancuernas":"Sentado con respaldo casi vertical (o de pie apretando abdomen y glúteos). Cada brazo estabiliza su propia mancuerna: cuidá que el izquierdo haga el mismo recorrido sin compensar. Se anota el peso de una mancuerna.",
+  "press militar con barra":"De pie, pies al ancho de hombros, glúteos y abdomen firmes para no arquear la espalda baja. Empujá en línea recta pasando la cabeza apenas sube la barra. Se anota el peso total, barra más discos.",
+  "press plano con mancuernas":"Escápulas retraídas y apoyadas en el banco, codos a ~45° del torso, bajando hasta sentir el estiramiento del pecho. Cada brazo trabaja independiente. Se anota el peso de una mancuerna.",
+  "press inclinado con mancuernas":"Banco a ~30°, escápulas firmes, bajando controlado hasta la línea del pecho alto. Cada brazo estabiliza por separado. Se anota el peso de una mancuerna.",
+  "remo con mancuerna a 1 brazo unilateral":"Mano y rodilla contraria apoyadas en banco, espalda neutra. Llevá la mancuerna hacia la cadera (no hacia el hombro) apretando el dorsal. Arrancá siempre con el brazo izquierdo y el derecho iguala sus repeticiones. Se anota el peso de una mancuerna.",
+  "sentadilla con barra":"Barra firme sobre trapecios, abdomen inflado y rígido antes de bajar, rodillas siguiendo la línea de los pies. Bajá controlado hasta paralelo o un poco más sin perder la neutralidad lumbar. Se anota el peso total, barra más discos.",
+  "sentadilla bulgara con mancuernas unilateral":"Empeine trasero apoyado en banco, torso levemente inclinado hacia adelante para involucrar glúteo y cuádriceps. Arrancá con la pierna izquierda y la derecha iguala sus repeticiones. Se anota el peso de una mancuerna.",
+  "peso muerto rumano con barra":"Con guantes para cuidar las manos. Rodillas apenas flexionadas y fijas: llevá la cadera hacia atrás manteniendo la barra pegada a los muslos y la espalda totalmente neutra. Frená donde ya no cede la cadera (altura de tibias medias) y volvé apretando glúteos. Se anota el peso total, barra más discos.",
+  "peso muerto rumano con mancuernas":"Con guantes si hace falta. Mancuernas pegadas a las piernas, rodillas semiflexionadas fijas, cadera atrás con espalda neutra hasta sentir el estiramiento en isquios y glúteos. Se anota el peso de una mancuerna.",
+  "flexiones estrictas":"Cuerpo en tabla rígida (abdomen y glúteos apretados), codos a ~45° del torso, bajando el pecho controlado hasta casi tocar el piso y empujando firme hasta extender. Se anota 0 kg (peso corporal)."
 };
 /* descanso sugerido por bloque: el par de pierna respira más que los de torso */
 function restOf(day,i){
@@ -1211,7 +1256,12 @@ function exDef(day,i){
   if(!vo) return d;
   var o = varElegida(day,i);
   if(!o || o === vo.op[0]) return d;
-  var c = d.slice(); c[0] = o.n; if(o.paso) c[5] = o.paso; if(o.uni != null) c[7] = o.uni;
+  var c = d.slice(); c[0] = o.n;
+  if(o.ser) c[1] = o.ser;
+  if(o.min) c[2] = o.min;
+  if(o.max) c[3] = o.max;
+  if(o.paso) c[5] = o.paso;
+  if(o.uni != null) c[7] = o.uni;
   return c;
 }
 function stepOf(day,i){
@@ -2701,10 +2751,10 @@ function blockIndexOfEx(day, exIdx){
   return idx >= 0 ? idx : 0;
 }
 function suggestW(s, day, i, si){
-  var e = s.ex[i], p = plan(day,i,today());
+  var e = s.ex[i], p = plan(day,i,today()), ve = varElegida(day,i);
   if(e.sets[si]) return e.sets[si].w;
   if(e.sets.length) return e.sets[e.sets.length-1].w;
-  if(p.w == null && exDef(day,i)[4] === "Abdomen") return 0;
+  if(p.w == null && (exDef(day,i)[4] === "Abdomen" || (ve && ve.bw))) return 0;
   return p.w;
 }
 function suggestR(s, day, i, si){
@@ -2748,7 +2798,8 @@ function vEx(){
     var vo = varOf(day,i), vp = varPend(day,i), ve = varElegida(day,i);
     var prev = vp
       ? vo.op.map(function(o){
-          var hv = sessionsByName(day, norm(o.n), t)[0];
+          var mqo = MAQ[norm(o.n)], mqv = mqo ? ((DB.maq||{})[day + "|" + norm(o.n)] || mqo[0]) : null;
+          var hv = (mqv ? sessionsByName(day, norm(o.n + " · máquina " + mqv), t)[0] : null) || sessionsByName(day, norm(o.n), t)[0];
           return o.b + ": " + (hv ? "<b>" + nfmt(mainWeight(hv.e)) + " kg</b> — " + hv.e.sets.map(function(x){return x.r;}).join(" · ") + " (" + fechaDM(hv.date) + ")" : "sin registro");
         }).join("<br>")
       : p.prev
@@ -2758,7 +2809,7 @@ function vEx(){
             : (mo ? "Primera vez en la máquina " + mq + ". Elegí el peso por sensación." : "Primera vez."));
     var vsw = vo ? "<div class=\"ssw\" style=\"margin:0 0 10px\">" + vo.op.map(function(o){
         return "<button class=\"ss" + (o===ve?" on":"") + "\" data-a=\"vari\" data-i=\"" + i + "\" data-v=\"" + o.k + "\" aria-pressed=\"" + (o===ve?"true":"false") + "\">" + o.b + "</button>"; }).join("") + "</div>" : "";
-    var msw = mo ? "<div class=\"ssw\" style=\"margin:0 0 10px\">" + mo.map(function(o){
+    var msw = !vp && mo ? "<div class=\"ssw\" style=\"margin:0 0 10px\">" + mo.map(function(o){
         return "<button class=\"ss" + (o===mq?" on":"") + "\" data-a=\"maq\" data-i=\"" + i + "\" data-v=\"" + o + "\" aria-pressed=\"" + (o===mq?"true":"false") + "\">Máquina " + o + "</button>"; }).join("") + "</div>" : "";
     var tlink = "<div style=\"margin:0 0 10px\"><button class=\"link" + (tq===t?" del":"") + "\" data-a=\"tec\" data-i=\"" + i + "\">"
         + (tq===t ? "técnica corregida hoy · deshacer" : "me corrigieron la técnica") + "</button></div>";
@@ -4181,7 +4232,7 @@ document.addEventListener("click", function(ev){
     if(!DB.maq) DB.maq = {};
     DB.maq[varKey(V.day, vi)] = vv + "|" + t;
     var sV = getSession(t,V.day,false);
-    if(sV && sV.ex[vi] && sV.ex[vi].sets && sV.ex[vi].sets.length){ sV.ex[vi].x = o2.n; sV.t = Date.now(); }
+    if(sV && sV.ex[vi] && sV.ex[vi].sets && sV.ex[vi].sets.length){ sV.ex[vi].x = exName(V.day, vi); sV.t = Date.now(); }
     /* la opción trae su forma de bloque (v2.9), sólo si el bloque todavía no arrancó */
     if(o2.ss != null){
       var bV = BLOCKS.indexOf(rawDef(V.day, vi)[6]);
