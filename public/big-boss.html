@@ -608,7 +608,7 @@ var ROUTINE_NORMAL = {
     ["Press de hombros en máquina",3,6,12,"Deltoide anterior",10,"A",0],
     ["Elevación lateral en polea",4,12,20,"Deltoide lateral",2.5,"A",1],
     ["Extensión de cuádriceps",3,10,15,"Cuádriceps",5,"B",0],
-    ["Gemelos de pie",3,10,15,"Gemelos",10,"B",0],
+    ["Gemelos sentado en máquina",3,10,15,"Gemelos",10,"B",0],
     ["Tríceps en polea con cuerda",3,8,12,"Tríceps",5,"C",0],
     ["Curl alternado con mancuerna",3,8,12,"Bíceps",2.5,"C",1]
   ]},
@@ -622,7 +622,7 @@ var ROUTINE_NORMAL = {
   ]},
   VIE: { n:"Viernes", sub:"Pierna + Espalda / Pecho + Brazos B", ex:[
     ["Curl femoral de pie / unilateral",4,10,15,"Isquiotibiales",5,"A",1],
-    ["Gemelos de pie",3,10,15,"Gemelos",10,"A",0],
+    ["Gemelos sentado en máquina",3,10,15,"Gemelos",10,"A",0],
     ["Jalón al pecho",3,8,12,"Espalda",5,"B",0],
     ["Aperturas en polea",3,10,15,"Pecho",2.5,"B",0],
     ["Extensión de tríceps sobre la cabeza en polea con barra",3,8,12,"Tríceps",5,"C",0],
@@ -680,14 +680,24 @@ var MAQ = {
    en la muñeca, mano abierta. Los dos brazos hacen la misma opción, y cada una lleva su
    propia línea para no mezclar movimientos. */
 var VARI = {
-  "curl alternado con mancuerna": { t:"Curl de bíceps", q:"¿cómo está el dedo? Decidilo en la serie de calentamiento", op:[
+  "curl alternado con mancuerna": { t:"Curl de bíceps", q:"¿mancuerna, máquina o polea hoy?", op:[
     {k:"mancuerna", b:"Mancuerna", n:"Curl alternado con mancuerna"},
+    {k:"maquina", b:"Máquina (2 brazos)", n:"Curl de bíceps en máquina", paso:5, ser:3, min:8, max:12, uni:0},
     {k:"polea", b:"Polea · 3 dedos", n:"Curl de bíceps en polea (unilateral)", paso:5, uni:1},
     {k:"tobillera", b:"Polea · tobillera", n:"Curl de bíceps en polea con tobillera (unilateral)", paso:5, uni:1}]},
+  "curl de biceps en polea unilateral": { t:"Curl de bíceps", q:"¿polea o máquina hoy?", op:[
+    {k:"polea", b:"Polea (unilateral)", n:"Curl de bíceps en polea (unilateral)"},
+    {k:"maquina", b:"Máquina (2 brazos)", n:"Curl de bíceps en máquina", paso:5, ser:3, min:8, max:12, uni:0}]},
   "curl martillo con mancuerna unilateral": { t:"Curl martillo", q:"¿cómo está el dedo? Decidilo en la serie de calentamiento", op:[
     {k:"mancuerna", b:"Mancuerna", n:"Curl martillo con mancuerna (unilateral)"},
     {k:"polea", b:"Polea · 3 dedos", n:"Curl martillo en polea (unilateral)", paso:5, uni:1},
     {k:"tobillera", b:"Polea · tobillera", n:"Curl martillo en polea con tobillera (unilateral)", paso:5, uni:1}]},
+  "triceps en polea con cuerda": { t:"Tríceps en polea", q:"¿cuerda o barra hoy?", op:[
+    {k:"cuerda", b:"Cuerda", n:"Tríceps en polea con cuerda"},
+    {k:"barra", b:"Barra", n:"Tríceps en polea con barra", paso:5}]},
+  "gemelos sentado en maquina": { t:"Gemelos", q:"¿sentado en máquina o de pie hoy?", op:[
+    {k:"sentado", b:"Sentado en máquina", n:"Gemelos sentado en máquina"},
+    {k:"pie", b:"De pie", n:"Gemelos de pie"}]},
   "press de pecho sentado en maquina": { t:"Press de pecho plano", op:[
     {k:"maquina", b:"Máquina", n:"Press de pecho sentado en máquina"},
     {k:"banco", b:"Banco plano", n:"Press plano en banco", paso:5},
@@ -813,7 +823,10 @@ var NOTA = {
   "sentadilla bulgara con mancuernas unilateral":"Empeine trasero apoyado en banco, torso levemente inclinado hacia adelante para involucrar glúteo y cuádriceps. Arrancá con la pierna izquierda y la derecha iguala sus repeticiones. Se anota el peso de una mancuerna.",
   "peso muerto rumano con barra":"Con guantes para cuidar las manos. Rodillas apenas flexionadas y fijas: llevá la cadera hacia atrás manteniendo la barra pegada a los muslos y la espalda totalmente neutra. Frená donde ya no cede la cadera (altura de tibias medias) y volvé apretando glúteos. Se anota el peso total, barra más discos.",
   "peso muerto rumano con mancuernas":"Con guantes si hace falta. Mancuernas pegadas a las piernas, rodillas semiflexionadas fijas, cadera atrás con espalda neutra hasta sentir el estiramiento en isquios y glúteos. Se anota el peso de una mancuerna.",
-  "flexiones estrictas":"Cuerpo en tabla rígida (abdomen y glúteos apretados), codos a ~45° del torso, bajando el pecho controlado hasta casi tocar el piso y empujando firme hasta extender. Se anota 0 kg (peso corporal)."
+  "flexiones estrictas":"Cuerpo en tabla rígida (abdomen y glúteos apretados), codos a ~45° del torso, bajando el pecho controlado hasta casi tocar el piso y empujando firme hasta extender. Se anota 0 kg (peso corporal).",
+  "gemelos sentado en maquina":"Sentado en la máquina de gemelos: bajá los talones a máximo estiramiento abajo, pausa 1 segundo arriba apretando y volvé controlado sin rebotar.",
+  "triceps en polea con barra":"Alternativa cuando la cuerda está ocupada. Codos pegados al torso y fijos durante todo el recorrido; empujá hasta extender completo sin inclinar el cuerpo y cuidá que el brazo izquierdo empuje parejo sin que el derecho compense. Lleva su propia línea de progresión.",
+  "curl de biceps en maquina":"Bilateral (a dos brazos), 3 series de 8 a 12 reps. Ajustá el asiento para que los codos queden alineados con el eje de la máquina, subí controlado sin levantar los hombros y bajá en 2–3 s hasta extender casi del todo. Cuidá que el brazo izquierdo empuje parejo sin que el derecho se lleve la carga. Se anota el peso de la torre."
 };
 /* descanso sugerido por bloque: el par de pierna respira más que los de torso */
 function restOf(day,i){
@@ -1092,13 +1105,15 @@ function cloudPull(){
       if(res.db && res.db.sessions){
         var before = JSON.stringify(DB);
         DB = merge(DB, sane(res.db));
+        var mig = migrarDic29();
+        if(mig) DB.updatedAt = Date.now();
         if(LS_OK){ try{ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }catch(e){} }
         if(JSON.stringify(DB) !== before){
           syncModoRutina();
           render();
           cxDot();
         }
-        if((DB.updatedAt || 0) > (res.db.updatedAt || 0)) cloudPush(true);
+        if(mig || (DB.updatedAt || 0) > (res.db.updatedAt || 0)) cloudPush(true);
       } else if(DB && DB.sessions){
         cloudPush(true);
       }
@@ -2184,6 +2199,54 @@ function migrarV30(){
   if(!DB.maq["VIE|jalon al pecho"]){ DB.maq["VIE|jalon al pecho"] = "pesada"; n++; }
   if(!DB.steps) DB.steps = {};
   if(DB.steps["VIE|curl de biceps en polea unilateral"] !== 5){ DB.steps["VIE|curl de biceps en polea unilateral"] = 5; n++; }
+  return n;
+}
+function migrarDic29(){
+  var n = 0, s = DB.sessions || {}, k, j;
+  /* Desde el 9/12/2026 los gemelos en máquina sentada (40–70 kg) quedaron bajo "Gemelos de pie":
+     se separan a "Gemelos sentado en máquina" sin tocar los registros viejos de pie (120–200 kg). */
+  for(k in s){
+    var ses = s[k];
+    if(!ses || !ses.date || ses.date < "2026-12-09" || !ses.ex) continue;
+    var toc = false;
+    for(j in ses.ex){
+      var e = ses.ex[j];
+      if(!e || !e.x || norm(e.x) !== "gemelos de pie") continue;
+      var w = mainWeight(e);
+      if(w == null || w <= 100){
+        e.x = "Gemelos sentado en máquina";
+        toc = true; n++;
+      }
+    }
+    if(toc) ses.t = Date.now();
+  }
+  /* Sesión del martes 29/12/2026: gemelos sentado en máquina, tríceps en polea con barra
+     y curl de bíceps en máquina (2 brazos) con 3 series de 12, 10 y 9 reps. */
+  var h = s["2026-12-29|MAR"];
+  if(h && !h.fix261229 && h.ex){
+    var e3 = h.ex[3], e4 = h.ex[4], e5 = h.ex[5], changed = false;
+    if(e3 && (!e3.x || norm(e3.x) === "gemelos de pie")){ e3.x = "Gemelos sentado en máquina"; changed = true; }
+    if(e4 && (!e4.x || norm(e4.x) === "triceps en polea con cuerda")){ e4.x = "Tríceps en polea con barra"; changed = true; }
+    if(e5 && e5.sets && e5.sets.length){
+      e5.x = "Curl de bíceps en máquina";
+      var bw = e5.sets[0].w != null ? e5.sets[0].w : 0;
+      e5.sets = [
+        {w: e5.sets[0].w != null ? e5.sets[0].w : bw, r: 12},
+        {w: (e5.sets[1] && e5.sets[1].w != null) ? e5.sets[1].w : bw, r: 10},
+        {w: (e5.sets[2] && e5.sets[2].w != null) ? e5.sets[2].w : bw, r: 9}
+      ];
+      changed = true;
+    }
+    if(changed){
+      if(!DB.maq) DB.maq = {};
+      DB.maq["v|MAR|gemelos sentado en maquina"] = "sentado|2026-12-29";
+      DB.maq["v|MAR|triceps en polea con cuerda"] = "barra|2026-12-29";
+      DB.maq["v|MAR|curl alternado con mancuerna"] = "maquina|2026-12-29";
+      h.fix261229 = 1;
+      h.t = Date.now();
+      n++;
+    }
+  }
   return n;
 }
 function migrarYogur(){
@@ -4540,6 +4603,7 @@ if(migrarViejas()) save();
 if(migrarYogur()) save();
 if(migrarV28()) save();
 if(migrarV30()) save();
+if(migrarDic29()) save();
 if(acomodarHoy()) save();
 render();
 cxBuild();
