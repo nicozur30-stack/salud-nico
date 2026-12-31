@@ -324,10 +324,10 @@
     }
   ],
   "suplementacion_actual": {
-    "ultima_actualizacion": "2026-12-23",
+    "ultima_actualizacion": "2026-12-30",
     "activos": [
       { "nombre": "Creatina monohidrato", "dosis": "5 g/día" },
-      { "nombre": "Vitamina D3 + K2", "dosis": "10.000 UI/día desde ~2026-09-20 (control pendiente en lab feb/mar)" },
+      { "nombre": "Vitamina D3 (sola, sin K2)", "dosis": "10.000 UI 3x/semana (Lun/Mié/Vie; ~4.285 UI/día promedio) desde 2026-12-30; venía tomando 10.000 UI/día desde ~2026-09-20 (control 25-OH Vit D pendiente)" },
       { "nombre": "L-Citrulina pura", "dosis": "4-6 g pre-entreno días de gym / 2-3 g días de descanso (separar >=1-2 h de T4)", "objetivo": "Bombeo/rendimiento gym y flujo sanguíneo/erecciones" }
     ],
     "no_tomando_a_evaluar": [
